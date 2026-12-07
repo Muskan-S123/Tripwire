@@ -1,0 +1,15 @@
+
+shop.db
+
+.env
+*.key
+
+# python junk
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# editor/OS junk
+.vscode/
+.DS_Store
