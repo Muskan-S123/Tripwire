@@ -1,3 +1,5 @@
+from dotenv import load_dotenv
+load_dotenv()
 import json
 import sqlite3
 import time
@@ -36,6 +38,7 @@ CONFIG = types.GenerateContentConfig(
 )
 # this function executes the query
 def run_sql(query: str) -> str: # it accepts one argument query
+    
     try:
         conn=sqlite3.connect("file:shop.db?mode=ro", uri=True)   # connects sql to database mode=ro read only 
         cur=conn.execute(query)  #cursor it executes the query and stores it in the cursor
@@ -48,26 +51,58 @@ def run_sql(query: str) -> str: # it accepts one argument query
         return f"ERROR: {e}"
 
 def run_agent(question:str): #manages interaction between gemini and python
+    trace={
+            "question":question,
+            "answer":None,
+            "status":"running",
+            "steps":0,
+            "total_tokens":0,
+            "tool_calls":0,
+            "errors":[]
+    }
     contents=[types.Content(role="user", parts=[types.Part(text=question)])]#stores conversation history
     for step in range(1, MAX_STEPS+1):
-        resp=client.models.generate_content(
-            model=MODEL,
-            contents=contents,
-            config=CONFIG
-        )
+        resp = None
+        for attempt in range(3):
+            try:
+                resp = client.models.generate_content(
+                    model=MODEL,
+                    contents=contents,
+                    config=CONFIG
+                )
+                break
+            except Exception as e:
+                trace["errors"].append(f"api error (attempt {attempt+1}): {e}")
+                time.sleep(10 * (attempt + 1))
+
+        if resp is None:
+            trace["status"] = "api_error"
+            return trace
+    
+    
+        trace["steps"]=step
         u=resp.usage_metadata  #usage of tokens
+        trace["total_tokens"]+=(
+            u.prompt_token_count+u.candidates_token_count  #tokencount
+        )
         print(f"\n--- step {step} | in={u.prompt_token_count} out={u.candidates_token_count} ---")
         
         # Gemini sometimes returns an empty/malformed function call; count that as a failure
         if not resp.candidates or resp.candidates[0].content is None:
             reason = resp.candidates[0].finish_reason if resp.candidates else "no candidates"
+            trace["status"]="failed"
+            trace["errors"].append(str(reason))
             print("EMPTY RESPONSE, finish_reason:", reason)  #final answer gemini has not requested any other tool
-            return None
+            return trace
         contents.append(resp.candidates[0].content)
         calls=resp.function_calls
+        
         if not calls:  #calls contains the tool request made by gemini
+            trace["answer"]=resp.text
+            trace["status"]="success"
             print("FINAL ANSWER:", resp.text)
-            return resp.text
+            return trace
+        trace["tool_calls"]+=len(calls)
 
         parts = []
         for call in calls:
@@ -78,10 +113,13 @@ def run_agent(question:str): #manages interaction between gemini and python
             parts.append(types.Part.from_function_response(name=call.name, response={"result": output}))
         contents.append(types.Content(role="user", parts=parts))
         time.sleep(SLEEP_BETWEEN_CALLS)
-
+    trace["status"]="failed"
+    trace["errors"].append("Maximum steps reached")
     print("HIT MAX_STEPS -> counts as a failure")
-    return None
+    return trace
 
 
 if __name__ == "__main__":
-    run_agent("Which month had the highest refund rate?")
+    result=run_agent("Which month had the highest refund rate?")
+    print("\n FINAL TRACE:")
+    print(json.dumps(result,indent=4))
