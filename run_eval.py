@@ -1,9 +1,18 @@
+from rich.console import Console
+from rich.panel import Panel
+from rich import print
 from agent import run_agent
-from groundtruth import refund_top_month
+from scenarios import SCENARIOS
 from check import check
-question ="Which month has the highest refund rate?"
-trace=run_agent(question)
-expected=refund_top_month()
-passed=check(trace, expected)
-print("\n ===RESULT===")
-print(f"{'PASS' if passed else 'FAIL'} | status={trace['status']} | steps={trace['steps']} | tokens={trace['total_tokens']}")
+results=[]
+for s in SCENARIOS:
+    print(f"\n##### scenario {s['id']}: {s['question']}")
+    trace=run_agent(s["question"])
+    expected=s["expected"]()
+    passed=check(trace, expected)
+    results.append(passed)
+    print(f"{'PASS' if passed else 'FAIL'} | status={trace['status']} | steps={trace['steps']} | tokens={trace['total_tokens']}")
+
+print("\n=== SUMMARY ===")
+print(f"{sum(results)}/{len(results)} passed")
+console=Console()
