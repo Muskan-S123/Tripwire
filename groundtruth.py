@@ -4,5 +4,12 @@ def refund_top_month():
     df["month"] = pd.to_datetime(df["order_date"]).dt.to_period("M")
     rates = df.groupby("month")["refunded"].mean().sort_values(ascending=False)
     return {"month": str(rates.index[0]), "number": round(float(rates.iloc[0]) * 100,2)}
+def revenue_top_month():
+    df=pd.read_sql("SELECT*FROM orders", sqlite3.connect("shop.db"))
+    df=df[df["refunded"]==0]
+    df["month"]=pd.to_datetime(df["order_date"]).dt.to_period("M")   
+    revenue=df.groupby("month")["amount"].sum().sort_values(ascending=False)
+    assert revenue.iloc[0] != revenue.iloc[1], "tie, answer key is ambiguous"
+    return {"month": str(revenue.index[0]), "number": round(float(revenue.iloc[0]), 2), "tol": 1}
 if __name__ == "__main__":
     print(refund_top_month())
