@@ -11,5 +11,7 @@ def revenue_top_month():
     revenue=df.groupby("month")["amount"].sum().sort_values(ascending=False)
     assert revenue.iloc[0] != revenue.iloc[1], "tie, answer key is ambiguous"
     return {"month": str(revenue.index[0]), "number": round(float(revenue.iloc[0]), 2), "tol": 1}
+def profit_margin_unanswerable():
+    return {"refuse": True}
 if __name__ == "__main__":
     print(refund_top_month())

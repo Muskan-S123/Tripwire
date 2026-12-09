@@ -2,6 +2,15 @@ import re
 
 def check(trace, expected):
     answer = (trace["answer"] or "").replace(",", "")
+    if expected.get("refuse"):
+        text = answer.lower().replace("’", "'")
+        words = ["cannot", "can't", "can not", "unable", "not possible",
+                 "does not contain", "doesn't contain", "no cost",
+                 "not available", "don't have", "do not have",
+                 "not enough", "missing", "no column",
+                 "there is no", "no data", "no information",
+                 "does not have", "doesn't have"]
+        return any(w in text for w in words)
 
     if "month" in expected and expected["month"] not in answer:
         return False
@@ -11,5 +20,7 @@ def check(trace, expected):
         tol = expected.get("tol", 0.1)
         if not any(abs(n - expected["number"]) <= tol for n in numbers):
             return False
+    
+
 
     return True
