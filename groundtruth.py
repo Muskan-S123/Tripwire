@@ -19,6 +19,11 @@ def march_orders():
     df = pd.read_sql("SELECT * FROM orders", sqlite3.connect("shop.db"))
     month = pd.to_datetime(df["order_date"]).dt.to_period("M")
     return {"number": int((month == "2026-03").sum()), "tol": 0}
+def march_items():
+    df=pd.read_sql("SELECT * FROM orders", sqlite3.connect("shop.db"))
+    march = df[df["order_date"].str.startswith("2026-03")]
+    return {"number": int(march["quantity"].sum()), "tol": 0}
+
 
 if __name__ == "__main__":
     print(refund_top_month())

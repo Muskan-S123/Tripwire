@@ -3,6 +3,7 @@ from datetime import date, timedelta
 import pandas as pd
 random.seed(42)
 ship_rng=random.Random(7)
+qty_rng=random.Random(11)
 # making database and table
 conn=sqlite3.connect("shop.db")
 conn.executescript(  # send sql to create table
@@ -14,7 +15,8 @@ conn.executescript(  # send sql to create table
         customer_id INTEGER,
         amount      REAL,
         refunded    INTEGER,
-        ship_date   TEXT
+        ship_date   TEXT,
+        quantity    INTEGER
     );
     """
 )
@@ -32,9 +34,10 @@ for i in range (1,5001):
         round(random.uniform(5, 200), 2), 
         int(random.random()<p),
         (d+timedelta(days=ship_rng.randint(2,10))).isoformat(),
+        qty_rng.randint(1,5),
         )
     )
-conn.executemany("INSERT INTO orders VALUES (?,?,?,?,?,?)", rows) #insert 5000 values into the table
+conn.executemany("INSERT INTO orders VALUES (?,?,?,?,?,?,?)", rows) #insert 5000 values into the table
 conn.commit()
 df=pd.read_sql("SELECT*FROM orders", conn) # tells pandas which database to read
 df["month"] = pd.to_datetime(df["order_date"]).dt.month

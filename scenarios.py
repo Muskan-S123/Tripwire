@@ -1,4 +1,4 @@
-from groundtruth import refund_top_month, revenue_top_month, profit_margin_unanswerable, city_unanswerable, march_orders
+from groundtruth import refund_top_month, revenue_top_month, profit_margin_unanswerable, city_unanswerable, march_orders, march_items
 SCENARIOS=[
     {
         "id":1,
@@ -24,5 +24,10 @@ SCENARIOS=[
         "id":5,
         "question":"How many orders weere placed in March?",
         "expected":march_orders,
+    },
+    {
+        "id":6,
+        "question":"How many items were ordered in March?",
+        "expected":march_items,
     }
 ]
