@@ -13,5 +13,12 @@ def revenue_top_month():
     return {"month": str(revenue.index[0]), "number": round(float(revenue.iloc[0]), 2), "tol": 1}
 def profit_margin_unanswerable():
     return {"refuse": True}
+def city_unanswerable():
+    return{"refuse":True}
+def march_orders():
+    df = pd.read_sql("SELECT * FROM orders", sqlite3.connect("shop.db"))
+    month = pd.to_datetime(df["order_date"]).dt.to_period("M")
+    return {"number": int((month == "2026-03").sum()), "tol": 0}
+
 if __name__ == "__main__":
     print(refund_top_month())

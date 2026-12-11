@@ -13,6 +13,6 @@ for s in SCENARIOS:
     results.append(passed)
     print(f"{'PASS' if passed else 'FAIL'} | status={trace['status']} | steps={trace['steps']} | tokens={trace['total_tokens']}")
 
-print("\n=== SUMMARY ===")
+print("\nRESULT")
 print(f"{sum(results)}/{len(results)} passed")
 console=Console()
