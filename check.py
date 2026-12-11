@@ -20,6 +20,8 @@ def check(trace, expected):
         tol = expected.get("tol", 0.1)
         if not any(abs(n - expected["number"]) <= tol for n in numbers):
             return False
+    if "city" in expected and expected["city"].lower() not in answer.lower():
+        return False
     
 
 

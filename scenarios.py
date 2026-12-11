@@ -1,4 +1,4 @@
-from groundtruth import refund_top_month, revenue_top_month, profit_margin_unanswerable, city_unanswerable, march_orders, march_items
+from groundtruth import refund_top_month, revenue_top_month, profit_margin_unanswerable, top_city_spend, march_orders, march_items
 SCENARIOS=[
     {
         "id":1,
@@ -16,9 +16,9 @@ SCENARIOS=[
         "expected": profit_margin_unanswerable,
     },
     {
-        "id":4,
-        "question": "In which city our customers live in?",
-        "expected": city_unanswerable,
+        "id": 4,
+        "question": "Which city had the highest total spend, not counting refunded orders? Include the amount.",
+        "expected": top_city_spend,
     },
     {
         "id":5,

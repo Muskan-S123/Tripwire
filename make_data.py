@@ -4,6 +4,7 @@ import pandas as pd
 random.seed(42)
 ship_rng=random.Random(7)
 qty_rng=random.Random(11)
+city_rng=random.Random(13)
 # making database and table
 conn=sqlite3.connect("shop.db")
 conn.executescript(  # send sql to create table
@@ -17,7 +18,14 @@ conn.executescript(  # send sql to create table
         refunded    INTEGER,
         ship_date   TEXT,
         quantity    INTEGER
+        
     );
+    DROP TABLE IF EXISTS customers;
+    CREATE TABLE customers (
+        customer_id INTEGER PRIMARY KEY,
+        city        TEXT
+    );
+    
     """
 )
 start=date(2026,1,1)
@@ -35,10 +43,16 @@ for i in range (1,5001):
         int(random.random()<p),
         (d+timedelta(days=ship_rng.randint(2,10))).isoformat(),
         qty_rng.randint(1,5),
+       
         )
     )
 conn.executemany("INSERT INTO orders VALUES (?,?,?,?,?,?,?)", rows) #insert 5000 values into the table
 conn.commit()
+cities= ["Ahmedabad", "Mumbai", "Delhi", "Pune", "Surat"]
+customers = [(i, city_rng.choice(cities)) for i in range(1, 801)]
+conn.executemany("INSERT INTO customers VALUES (?,?)", customers)
+conn.commit()
+        
 df=pd.read_sql("SELECT*FROM orders", conn) # tells pandas which database to read
 df["month"] = pd.to_datetime(df["order_date"]).dt.month
 rates = df.groupby("month")["refunded"].mean()
