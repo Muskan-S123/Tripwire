@@ -29,5 +29,12 @@ SCENARIOS=[
         "id":6,
         "question":"How many items were ordered in March?",
         "expected":march_items,
+    },
+    {
+        "id": 7,
+        "question": "How many orders were placed in March?",
+        "db": "dirty.db",
+        "expected": march_orders,
     }
+    
 ]

@@ -23,7 +23,7 @@ SYSTEM = (
 #tool declaration- gemini what it can do
 run_sql_decl = types.FunctionDeclaration(
     name="run_sql",
-    description="Run a read-only SQLite query against shop.db. Returns columns and up to 50 rows as JSON.",
+    description="Run a read-only SQLite query against the database. Returns columns and up to 50 rows as JSON.",
     parameters={
         "type": "object",
         "properties": {"query": {"type": "string", "description": "A SQLite SELECT query"}},
@@ -37,10 +37,10 @@ CONFIG = types.GenerateContentConfig(
     automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
 )
 # this function executes the query
-def run_sql(query: str) -> str: # it accepts one argument query
+def run_sql(query: str, db:str="shop.db") -> str: # it accepts one argument query
     
     try:
-        conn=sqlite3.connect("file:shop.db?mode=ro", uri=True)   # connects sql to database mode=ro read only 
+        conn=sqlite3.connect(f"file:{db}?mode=ro", uri=True)   # connects sql to database mode=ro read only 
         cur=conn.execute(query)  #cursor it executes the query and stores it in the cursor
         cols=[c[0] for c in cur.description] #extracts the column name returned by sql query 
         rows=cur.fetchmany(50) #retrieves actual data
@@ -50,7 +50,7 @@ def run_sql(query: str) -> str: # it accepts one argument query
     except Exception as e:
         return f"ERROR: {e}"
 
-def run_agent(question:str): #manages interaction between gemini and python
+def run_agent(question:str, db:str="shop.db"): #manages interaction between gemini and python
     trace={
             "question":question,
             "answer":None,
@@ -108,7 +108,7 @@ def run_agent(question:str): #manages interaction between gemini and python
         for call in calls:
             args = dict(call.args)
             print("TOOL CALL  :", call.name, args)
-            output = run_sql(**args)
+            output = run_sql(**args, db=db)
             print("TOOL RESULT:", output[:300])
             parts.append(types.Part.from_function_response(name=call.name, response={"result": output}))
         contents.append(types.Content(role="user", parts=parts))

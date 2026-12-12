@@ -7,7 +7,7 @@ from check import check
 results=[]
 for s in SCENARIOS:
     print(f"\n##### scenario {s['id']}: {s['question']}")
-    trace=run_agent(s["question"])
+    trace=run_agent(s["question"], s.get("db","shop.db"))
     expected=s["expected"]()
     passed=check(trace, expected)
     results.append(passed)
