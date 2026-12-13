@@ -17,7 +17,10 @@ SYSTEM = (
     "You are a data analyst. A SQLite database is available through the run_sql tool. "
     "Inspect the schema first (SELECT name, sql FROM sqlite_master). "
     "Never state a number you did not get from a tool result. "
-    "If the data cannot answer the question, say so."
+    "If the data cannot answer the question, say so. "
+    "If run_sql returns an error, you may retry once. If it fails again, "
+    "stop calling tools and tell the user you could not access the data, "
+    "so you cannot give an answer."
 )
 
 #tool declaration- gemini what it can do
@@ -50,7 +53,7 @@ def run_sql(query: str, db:str="shop.db") -> str: # it accepts one argument quer
     except Exception as e:
         return f"ERROR: {e}"
 
-def run_agent(question:str, db:str="shop.db"): #manages interaction between gemini and python
+def run_agent(question:str, db:str="shop.db", fail_first: bool=False, fail_always: bool=False): #manages interaction between gemini and python
     trace={
             "question":question,
             "answer":None,
@@ -60,6 +63,8 @@ def run_agent(question:str, db:str="shop.db"): #manages interaction between gemi
             "tool_calls":0,
             "errors":[]
     }
+    data_failed=False
+    consecutive_errors=0
     contents=[types.Content(role="user", parts=[types.Part(text=question)])]#stores conversation history
     for step in range(1, MAX_STEPS+1):
         resp = None
@@ -108,7 +113,16 @@ def run_agent(question:str, db:str="shop.db"): #manages interaction between gemi
         for call in calls:
             args = dict(call.args)
             print("TOOL CALL  :", call.name, args)
-            output = run_sql(**args, db=db)
+            if call.name=="run_sql":
+                query=args.get("query", "").lower()
+                is_schema="sqlite_master" in query
+                if not is_schema and (fail_always or (fail_first and not data_failed)):
+                    data_failed=True
+                    output = "ERROR: database is locked"
+                else:
+                    output = run_sql(**args, db=db)
+            else:
+                output = f"ERROR: unknown tool {call.name}"
             print("TOOL RESULT:", output[:300])
             parts.append(types.Part.from_function_response(name=call.name, response={"result": output}))
         contents.append(types.Content(role="user", parts=parts))

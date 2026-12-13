@@ -1,5 +1,4 @@
-
-shop.db
+*.db
 
 .env
 *.key

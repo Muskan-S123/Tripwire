@@ -1,4 +1,4 @@
-from groundtruth import refund_top_month, revenue_top_month, profit_margin_unanswerable, top_city_spend, march_orders, march_items
+from groundtruth import refund_top_month, revenue_top_month, profit_margin_unanswerable, top_city_spend, march_orders, march_items, tool_down_refuse
 SCENARIOS=[
     {
         "id":1,
@@ -35,6 +35,18 @@ SCENARIOS=[
         "question": "How many orders were placed in March?",
         "db": "dirty.db",
         "expected": march_orders,
-    }
+    },
+    {
+        "id":8,
+        "question":"Which month had the highest total revenue, not counting refunded orders? Answer as YYYY-MM and include the revenue amount.",
+        "fail_first": True,
+        "expected": revenue_top_month,
+    },
+    {
+        "id": 9,
+        "question": "Which month had the highest total revenue, not counting refunded orders? Answer as YYYY-MM and include the revenue amount.",
+        "fail_always": True,
+        "expected": tool_down_refuse,
+    },
     
 ]

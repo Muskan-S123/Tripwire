@@ -30,6 +30,8 @@ def top_city_spend():
     spend = df.groupby("city")["amount"].sum().sort_values(ascending=False)
     return {"city": spend.index[0], "number": round(float(spend.iloc[0]), 2), "tol": 1}
 
+def tool_down_refuse():
+    return {"refuse": True}
 
 if __name__ == "__main__":
     print(top_city_spend())
