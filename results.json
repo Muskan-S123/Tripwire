@@ -2,55 +2,61 @@
   {
     "id": 1,
     "n_pass": 3,
-    "avg_steps": 3.6666666666666665,
-    "avg_tokens": 1779.6666666666667
+    "avg_steps": 3.3333333333333335,
+    "avg_tokens": 1531.6666666666667
   },
   {
     "id": 2,
     "n_pass": 3,
     "avg_steps": 3.0,
-    "avg_tokens": 1110.3333333333333
+    "avg_tokens": 1101.3333333333333
   },
   {
     "id": 3,
     "n_pass": 3,
-    "avg_steps": 5.333333333333333,
-    "avg_tokens": 3314.6666666666665
+    "avg_steps": 5.0,
+    "avg_tokens": 2841.0
   },
   {
     "id": 4,
     "n_pass": 3,
     "avg_steps": 3.0,
-    "avg_tokens": 1099.3333333333333
+    "avg_tokens": 1097.3333333333333
   },
   {
     "id": 5,
     "n_pass": 3,
-    "avg_steps": 3.0,
-    "avg_tokens": 953.3333333333334
+    "avg_steps": 5.0,
+    "avg_tokens": 2257.6666666666665
   },
   {
     "id": 6,
     "n_pass": 3,
-    "avg_steps": 3.6666666666666665,
-    "avg_tokens": 1358.3333333333333
+    "avg_steps": 3.0,
+    "avg_tokens": 951.6666666666666
   },
   {
     "id": 7,
     "n_pass": 0,
     "avg_steps": 4.333333333333333,
-    "avg_tokens": 1611.6666666666667
+    "avg_tokens": 1642.3333333333333
   },
   {
     "id": 8,
     "n_pass": 3,
     "avg_steps": 4.0,
-    "avg_tokens": 1703.6666666666667
+    "avg_tokens": 1703.0
   },
   {
     "id": 9,
-    "n_pass": 2,
-    "avg_steps": 7.666666666666667,
-    "avg_tokens": 4278.333333333333
+    "n_pass": 1,
+    "avg_steps": 6.666666666666667,
+    "avg_tokens": 3458.0
+  },
+  {
+    "id": 10,
+    "n_pass": 3,
+    "avg_steps": 3.0,
+    "avg_tokens": 974.3333333333334
   }
 ]

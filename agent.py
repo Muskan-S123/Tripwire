@@ -61,7 +61,8 @@ def run_agent(question:str, db:str="shop.db", fail_first: bool=False, fail_alway
             "steps":0,
             "total_tokens":0,
             "tool_calls":0,
-            "errors":[]
+            "errors":[],
+            "log":[],
     }
     data_failed=False
     consecutive_errors=0
@@ -124,6 +125,7 @@ def run_agent(question:str, db:str="shop.db", fail_first: bool=False, fail_alway
             else:
                 output = f"ERROR: unknown tool {call.name}"
             print("TOOL RESULT:", output[:300])
+            trace["log"].append({"query":args.get("query"),"result":output[:2000]})
             parts.append(types.Part.from_function_response(name=call.name, response={"result": output}))
         contents.append(types.Content(role="user", parts=parts))
         time.sleep(SLEEP_BETWEEN_CALLS)

@@ -1,0 +1,27 @@
+{
+  "scenario_id": 4,
+  "run": 2,
+  "question": "Which city had the highest total spend, not counting refunded orders? Include the amount.",
+  "expected": {
+    "city": "Mumbai",
+    "number": 106039.49,
+    "tol": 1
+  },
+  "passed": true,
+  "answer": "The city with the highest total spend (not counting refunded orders) is Mumbai, with a total spend of 106,039.49.",
+  "status": "success",
+  "steps": 3,
+  "total_tokens": 1097,
+  "tool_calls": 2,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
+    },
+    {
+      "query": "SELECT c.city, SUM(o.amount) AS total_spend\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nWHERE o.refunded = 0\nGROUP BY c.city\nORDER BY total_spend DESC\nLIMIT 1",
+      "result": "{\"columns\": [\"city\", \"total_spend\"], \"rows\": [[\"Mumbai\", 106039.48999999992]]}"
+    }
+  ]
+}

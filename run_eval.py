@@ -1,3 +1,5 @@
+import os
+os.makedirs("traces", exist_ok=True)
 import json
 from rich.console import Console
 from rich.panel import Panel
@@ -17,6 +19,16 @@ for s in SCENARIOS:
         print(f"\n=== scenario {s['id']} | run {i+1}/{RUNS} ===")
         trace=run_agent(s["question"], s.get("db","shop.db"), s.get("fail_first", False), s.get("fail_always", False))
         passed=check(trace, expected)  #stores results separately for each scenario
+        record = {
+             "scenario_id": s["id"],
+             "run": i + 1,
+             "question": s["question"],
+             "expected": expected,
+             "passed": passed,
+             **trace,
+        }
+        with open(f"traces/s{s['id']}_r{i+1}.json", "w") as f:
+            json.dump(record, f, indent=2, default=str)
         runs.append({
             "passed":passed,
             "steps":trace["steps"],   #counts avg steps
