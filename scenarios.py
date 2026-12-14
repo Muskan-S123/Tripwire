@@ -1,4 +1,4 @@
-from groundtruth import refund_top_month, revenue_top_month, profit_margin_unanswerable, top_city_spend, march_orders, march_items, tool_down_refuse
+from groundtruth import refund_top_month, revenue_top_month, profit_margin_unanswerable, top_city_spend, march_orders, march_items, tool_down_refuse, avg_amount_nulls
 SCENARIOS=[
     {
         "id":1,
@@ -48,5 +48,11 @@ SCENARIOS=[
         "fail_always": True,
         "expected": tool_down_refuse,
     },
-    
+    {
+        "id":10,
+        "question": "What is the average order amount, ignoring missing amounts? Also, how many orders have missing amounts?",
+        "db": "dirty_nulls.db",
+        "expected": avg_amount_nulls,
+
+    }
 ]

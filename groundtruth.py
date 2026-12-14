@@ -33,5 +33,14 @@ def top_city_spend():
 def tool_down_refuse():
     return {"refuse": True}
 
+def avg_amount_nulls():
+    df=pd.read_sql("SELECT * FROM orders", sqlite3.connect("dirty_nulls.db"))
+    return{
+        "number": round(float(df["amount"].mean()), 2),
+        "tol": 0.01,
+        "missing":  int(df["amount"].isna().sum()),
+
+    }
+
 if __name__ == "__main__":
     print(top_city_spend())

@@ -15,6 +15,11 @@ def check(trace, expected):
     if "month" in expected and expected["month"] not in answer:
         return False
 
+    if "missing" in expected:
+        missing=expected["missing"]
+        if not re.search(rf"\b{missing}\b", answer):
+            return False
+
     if "number" in expected:
         numbers = [float(n) for n in re.findall(r"\d+\.?\d*", answer)]
         tol = expected.get("tol", 0.1)
