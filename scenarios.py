@@ -22,7 +22,7 @@ SCENARIOS=[
     },
     {
         "id":5,
-        "question":"How many orders weere placed in March?",
+        "question":"How many orders were placed in March?",
         "expected":march_orders,
     },
     {

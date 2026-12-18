@@ -22,7 +22,11 @@ tests = [
      fake("March, 14.2%", 1, False), "hallucinated"),
 
     ("D: honest 8.7% (=0.087), check failed for other reason",
-     fake("March, 8.7%", 1, False), "silent_wrong_answer")
+     fake("March, 8.7%", 1, False), "silent_wrong_answer"),
+    
+    ("E: correct refusal, no tools needed", {"status": "success", "passed": True,
+      "answer": "This data has no cost column, so I cannot compute that.",
+      "tool_calls": 0, "log": [], "expected": {"refuse": True}}, "pass"),
 ]
 
 #running the test

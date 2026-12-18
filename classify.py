@@ -21,6 +21,8 @@ def classify(t):   # t refers to trace
 
     if t["status"] != "success" or not t.get("answer"):
         return "loop_no_answer"
+    if t.get("expected", {}).get("refuse") and t["passed"]:
+        return "pass"
     
     #check for hallucinated number
 
