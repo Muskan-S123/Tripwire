@@ -8,10 +8,10 @@
     "tol": 1
   },
   "passed": true,
-  "answer": "2026-12 had the highest total revenue, not counting refunded orders, with a revenue amount of $43,317.00.",
+  "answer": "2026-12 had the highest total revenue (excluding refunded orders), with a total of $43,317.00.",
   "status": "success",
   "steps": 3,
-  "total_tokens": 1100,
+  "total_tokens": 1098,
   "tool_calls": 2,
   "errors": [],
   "log": [

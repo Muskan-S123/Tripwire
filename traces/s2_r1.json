@@ -8,7 +8,7 @@
     "tol": 1
   },
   "passed": true,
-  "answer": "The month with the highest total revenue (not counting refunded orders) was **2026-12** with a total revenue of **43,317.0**.",
+  "answer": "The month with the highest total revenue, not counting refunded orders, is 2026-12 with a revenue amount of $43,317.00.",
   "status": "success",
   "steps": 3,
   "total_tokens": 1104,
