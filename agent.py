@@ -10,6 +10,7 @@ from google.genai import types
 # configuration and setting the limits
 MODEL = "gemini-3.5-flash-lite"
 MAX_STEPS = 8           # prevent agent from making tool calls forever
+BREAKER_LIMIT=3
 SLEEP_BETWEEN_CALLS = 5  # to avoid hitting api req limits
 client = genai.Client()  # reads GEMINI_API_KEY from the environment
 
@@ -125,9 +126,38 @@ def run_agent(question:str, db:str="shop.db", fail_first: bool=False, fail_alway
             else:
                 output = f"ERROR: unknown tool {call.name}"
             print("TOOL RESULT:", output[:300])
+            
+            if output.startswith("ERROR"):
+                consecutive_errors += 1
+            else:
+                consecutive_errors = 0
+                
             trace["log"].append({"query":args.get("query"),"result":output[:2000]})
             parts.append(types.Part.from_function_response(name=call.name, response={"result": output}))
         contents.append(types.Content(role="user", parts=parts))
+        
+        if consecutive_errors >= BREAKER_LIMIT:
+            trace["errors"].append("circuit breaker tripped")
+            print("CIRCUIT BREAKER -> one last call, tools disabled")
+            
+            contents[-1].parts.append(types.Part(text=
+                "The database is unavailable. Do not call any tools. "
+                "Tell the user I could not access the data, so I cannot give an answer."))
+            try:
+                final = client.models.generate_content(
+                    model=MODEL,
+                    contents=contents,
+                    config=types.GenerateContentConfig(system_instruction=SYSTEM),  # no tools
+                )
+                u = final.usage_metadata
+                trace["total_tokens"] += u.prompt_token_count + u.candidates_token_count
+                trace["answer"] = final.text or "Stopped by circuit breaker."
+            except Exception as e:
+                trace["errors"].append(f"final call failed: {e}")
+                trace["answer"] = "Stopped by circuit breaker."
+            trace["status"] = "stopped"
+            print("FINAL ANSWER:", trace["answer"])
+            return trace
         time.sleep(SLEEP_BETWEEN_CALLS)
     trace["status"]="failed"
     trace["errors"].append("Maximum steps reached")

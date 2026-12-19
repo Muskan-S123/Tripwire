@@ -1,4 +1,5 @@
 import os
+import sys
 os.makedirs("traces", exist_ok=True)
 import json
 from rich.console import Console
@@ -9,8 +10,11 @@ from scenarios import SCENARIOS
 from check import check
 RUNS=3
 summary=[]
+ONLY = [int(x) for x in sys.argv[1:]]
 
 for s in SCENARIOS:
+    if ONLY and s["id"] not in ONLY:
+        continue
     print(f"\n##### scenario {s['id']}: {s['question']}")
 
     expected=s["expected"]()
