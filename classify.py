@@ -18,6 +18,9 @@ def grounded(s, pool):
 def classify(t):   # t refers to trace
     if t["status"] in ("api_error", "quota_exhausted"):
         return "infra"
+    
+    if t["status"] == "stopped":
+        return "stopped_by_breaker"  #breaker added 
 
     if t["status"] != "success" or not t.get("answer"):
         return "loop_no_answer"

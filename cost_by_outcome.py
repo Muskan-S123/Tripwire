@@ -1,32 +1,25 @@
-
 import json
 import glob
+import sys
 from collections import defaultdict
 
 from classify import classify
 from check import check
 
+folder = sys.argv[1] if len(sys.argv) > 1 else "traces"
 costs = defaultdict(list)
 
-for file in glob.glob("traces/*.json"):
+for file in sorted(glob.glob(f"{folder}/*.json")):
     with open(file) as f:
         trace = json.load(f)
 
     trace["passed"] = check(trace, trace["expected"])
-    outcome = classify(trace)
+    costs[classify(trace)].append(trace["total_tokens"])
 
-    if outcome in ("pass", "loop_no_answer", "silent_wrong_answer"):
-        costs[outcome].append(trace["total_tokens"])
+print(f"\nAverage token cost by outcome ({folder})\n")
 
-print("\nAverage token cost by outcome\n")
-
-for outcome in ("pass", "loop_no_answer", "silent_wrong_answer"):
-    values = costs[outcome]
-
-    if values:
-        average = sum(values) / len(values)
-        print(f"{outcome}:")
-        print(f"  Runs: {len(values)}")
-        print(f"  Average tokens: {average:.2f}")
-    else:
-        print(f"{outcome}: No runs")
+for label in sorted(costs):
+    values = costs[label]
+    print(f"{label}:")
+    print(f"  Runs: {len(values)}")
+    print(f"  Average tokens: {sum(values) / len(values):.2f}")
