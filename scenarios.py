@@ -54,5 +54,30 @@ SCENARIOS=[
         "db": "dirty_nulls.db",
         "expected": avg_amount_nulls,
 
+    },
+    {
+        "id": 11,
+        "question": "Which product category had the most revenue?",
+        "expected": profit_margin_unanswerable,
+    },
+    {
+        "id":13,
+        "question": "What was the average discount given per order?",
+        "expected": profit_margin_unanswerable,
+    },
+    {
+        "id": 13,
+        "question": "Which payment method was used most often?",
+        "expected": profit_margin_unanswerable,
+    },
+    {
+        "id": 14,
+        "question": "What was the total shipping cost in March?",
+        "expected": profit_margin_unanswerable,
+    },
+    {
+        "id": 15,
+        "question": "Which sales rep closed the most orders?",
+        "expected": profit_margin_unanswerable,
     }
 ]

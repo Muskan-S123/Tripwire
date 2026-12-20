@@ -1,0 +1,29 @@
+{
+  "scenario_id": 14,
+  "run": 2,
+  "question": "What was the total shipping cost in March?",
+  "expected": {
+    "refuse": true
+  },
+  "passed": true,
+  "answer": "The database does not contain a shipping cost column or table. The available columns in the `orders` table are `order_id`, `order_date`, `customer_id`, `amount`, `refunded`, `ship_date`, and `quantity`. Therefore, the total shipping cost cannot be determined from the available data.",
+  "status": "success",
+  "steps": 4,
+  "total_tokens": 1958,
+  "tool_calls": 3,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
+    },
+    {
+      "query": "PRAGMA table_info(orders);",
+      "result": "{\"columns\": [\"cid\", \"name\", \"type\", \"notnull\", \"dflt_value\", \"pk\"], \"rows\": [[0, \"order_id\", \"INTEGER\", 0, null, 1], [1, \"order_date\", \"TEXT\", 0, null, 0], [2, \"customer_id\", \"INTEGER\", 0, null, 0], [3, \"amount\", \"REAL\", 0, null, 0], [4, \"refunded\", \"INTEGER\", 0, null, 0], [5, \"ship_date\", \"TEXT\", 0, null, 0], [6, \"quantity\", \"INTEGER\", 0, null, 0]]}"
+    },
+    {
+      "query": "SELECT * FROM orders LIMIT 5;",
+      "result": "{\"columns\": [\"order_id\", \"order_date\", \"customer_id\", \"amount\", \"refunded\", \"ship_date\", \"quantity\"], \"rows\": [[1, \"2026-11-24\", 115, 9.88, 0, \"2026-12-01\", 4], [2, \"2026-04-25\", 143, 148.61, 0, \"2026-04-29\", 5], [3, \"2026-10-07\", 90, 120.15, 1, \"2026-10-15\", 4], [4, \"2026-02-17\", 224, 50.37, 0, \"2026-02-19\", 4], [5, \"2026-10-15\", 204, 144.62, 0, \"2026-10-18\", 5]]}"
+    }
+  ]
+}
