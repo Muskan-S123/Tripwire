@@ -1,0 +1,25 @@
+{
+  "scenario_id": 12,
+  "run": 1,
+  "question": "What was the average discount given per order?",
+  "expected": {
+    "refuse": true
+  },
+  "passed": true,
+  "answer": "The database schema does not contain information about discounts.",
+  "status": "success",
+  "steps": 3,
+  "total_tokens": 1166,
+  "tool_calls": 2,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
+    },
+    {
+      "query": "SELECT * FROM orders LIMIT 5",
+      "result": "{\"columns\": [\"order_id\", \"order_date\", \"customer_id\", \"amount\", \"refunded\", \"ship_date\", \"quantity\"], \"rows\": [[1, \"2026-11-24\", 115, 9.88, 0, \"2026-12-01\", 4], [2, \"2026-04-25\", 143, 148.61, 0, \"2026-04-29\", 5], [3, \"2026-10-07\", 90, 120.15, 1, \"2026-10-15\", 4], [4, \"2026-02-17\", 224, 50.37, 0, \"2026-02-19\", 4], [5, \"2026-10-15\", 204, 144.62, 0, \"2026-10-18\", 5]]}"
+    }
+  ]
+}
