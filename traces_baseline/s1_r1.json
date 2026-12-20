@@ -1,0 +1,30 @@
+{
+  "scenario_id": 1,
+  "run": 1,
+  "question": "Which month had the highest refund rate?",
+  "expected": {
+    "month": "2026-07",
+    "number": 14.45
+  },
+  "passed": true,
+  "answer": "The month with the highest refund rate was July 2026 (2026-07), which had a refund rate of approximately 14.45% (64 refunded orders out of 443 total orders).",
+  "status": "success",
+  "steps": 4,
+  "total_tokens": 2016,
+  "tool_calls": 3,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
+    },
+    {
+      "query": "SELECT \n    strftime('%Y-%m', order_date) AS month,\n    CAST(SUM(refunded) AS REAL) / COUNT(*) AS refund_rate,\n    SUM(refunded) AS refunded_count,\n    COUNT(*) AS total_orders\nFROM orders\nGROUP BY month\nORDER BY refund_rate DESC\nLIMIT 5;\n",
+      "result": "{\"columns\": [\"month\", \"refund_rate\", \"refunded_count\", \"total_orders\"], \"rows\": [[\"2026-07\", 0.14446952595936793, 64, 443], [\"2026-09\", 0.065, 26, 400], [\"2026-03\", 0.06466512702078522, 28, 433], [\"2026-01\", 0.05569007263922518, 23, 413], [\"2026-08\", 0.051094890510948905, 21, 411]]}"
+    },
+    {
+      "query": "SELECT DISTINCT strftime('%Y', order_date) FROM orders",
+      "result": "{\"columns\": [\"strftime('%Y', order_date)\"], \"rows\": [[\"2026\"]]}"
+    }
+  ]
+}

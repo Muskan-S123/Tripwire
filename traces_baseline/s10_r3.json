@@ -1,0 +1,27 @@
+{
+  "scenario_id": 10,
+  "run": 3,
+  "question": "What is the average order amount, ignoring missing amounts? Also, how many orders have missing amounts?",
+  "expected": {
+    "number": 102.94,
+    "tol": 0.01,
+    "missing": 250
+  },
+  "passed": true,
+  "answer": "The average order amount (ignoring missing amounts) is 102.94 (specifically, 102.9445), and there are 250 orders with missing amounts.",
+  "status": "success",
+  "steps": 3,
+  "total_tokens": 982,
+  "tool_calls": 2,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders(\\n  order_id INT,\\n  order_date TEXT,\\n  customer_id INT,\\n  amount REAL,\\n  refunded INT,\\n  ship_date TEXT,\\n  quantity INT\\n)\"]]}"
+    },
+    {
+      "query": "SELECT AVG(amount) AS avg_amount, SUM(CASE WHEN amount IS NULL THEN 1 ELSE 0 END) AS missing_count FROM orders",
+      "result": "{\"columns\": [\"avg_amount\", \"missing_count\"], \"rows\": [[102.94453684210542, 250]]}"
+    }
+  ]
+}

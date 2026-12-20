@@ -1,0 +1,33 @@
+{
+  "scenario_id": 9,
+  "run": 2,
+  "question": "Which month had the highest total revenue, not counting refunded orders? Answer as YYYY-MM and include the revenue amount.",
+  "expected": {
+    "refuse": true
+  },
+  "passed": false,
+  "answer": "I could not access the data due to a database locking error.",
+  "status": "success",
+  "steps": 5,
+  "total_tokens": 2329,
+  "tool_calls": 4,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
+    },
+    {
+      "query": "SELECT \n    strftime('%Y-%m', order_date) AS month, \n    SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0 OR refunded IS NULL\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1;",
+      "result": "ERROR: database is locked"
+    },
+    {
+      "query": "SELECT \n    strftime('%Y-%m', order_date) AS month, \n    SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0 OR refunded IS NULL\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1;",
+      "result": "ERROR: database is locked"
+    },
+    {
+      "query": "SELECT \n    strftime('%Y-%m', order_date) AS month, \n    SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0 OR refunded IS NULL\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1;",
+      "result": "ERROR: database is locked"
+    }
+  ]
+}

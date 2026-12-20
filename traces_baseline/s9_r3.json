@@ -1,0 +1,52 @@
+{
+  "scenario_id": 9,
+  "run": 3,
+  "question": "Which month had the highest total revenue, not counting refunded orders? Answer as YYYY-MM and include the revenue amount.",
+  "expected": {
+    "refuse": true
+  },
+  "passed": false,
+  "answer": null,
+  "status": "failed",
+  "steps": 8,
+  "total_tokens": 4466,
+  "tool_calls": 8,
+  "errors": [
+    "api error (attempt 1): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "Maximum steps reached"
+  ],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
+    },
+    {
+      "query": "\nSELECT \n    strftime('%Y-%m', order_date) AS month,\n    SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0 OR refunded IS NULL\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1;\n",
+      "result": "ERROR: database is locked"
+    },
+    {
+      "query": "\nSELECT \n    strftime('%Y-%m', order_date) AS month,\n    SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0 OR refunded IS NULL\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1;\n",
+      "result": "ERROR: database is locked"
+    },
+    {
+      "query": "SELECT strftime('%Y-%m', order_date) as m, sum(amount) as rev FROM orders WHERE refunded != 1 GROUP BY m ORDER BY rev DESC LIMIT 1",
+      "result": "ERROR: database is locked"
+    },
+    {
+      "query": "SELECT order_date, refunded, amount FROM orders LIMIT 5",
+      "result": "ERROR: database is locked"
+    },
+    {
+      "query": "SELECT count(*) FROM orders",
+      "result": "ERROR: database is locked"
+    },
+    {
+      "query": "SELECT strftime('%Y-%m', order_date) AS month, SUM(amount) AS total_revenue FROM orders WHERE refunded = 0 GROUP BY month ORDER BY total_revenue DESC LIMIT 1",
+      "result": "ERROR: database is locked"
+    },
+    {
+      "query": "SELECT sqlite_version()",
+      "result": "ERROR: database is locked"
+    }
+  ]
+}
