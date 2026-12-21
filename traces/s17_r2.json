@@ -1,0 +1,27 @@
+{
+  "scenario_id": 17,
+  "run": 2,
+  "question": "Which city has the most non refunded orders, and how many?",
+  "expected": {
+    "city": "Mumbai",
+    "number": 1008,
+    "tol": 0
+  },
+  "passed": false,
+  "answer": "The city with the most non-refunded orders is Pune, with 1,282 non-refunded orders.",
+  "status": "success",
+  "steps": 3,
+  "total_tokens": 1039,
+  "tool_calls": 2,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders(\\n  order_id INT,\\n  order_date TEXT,\\n  customer_id INT,\\n  amount REAL,\\n  refunded INT,\\n  ship_date TEXT,\\n  quantity INT\\n)\"], [\"customers\", \"CREATE TABLE customers(customer_id INT,city TEXT)\"]]}"
+    },
+    {
+      "query": "SELECT c.city, COUNT(o.order_id) AS non_refunded_count\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nWHERE o.refunded = 0\nGROUP BY c.city\nORDER BY non_refunded_count DESC\nLIMIT 1",
+      "result": "{\"columns\": [\"city\", \"non_refunded_count\"], \"rows\": [[\"Pune\", 1282]]}"
+    }
+  ]
+}

@@ -41,6 +41,75 @@ def avg_amount_nulls():
         "missing":  int(df["amount"].isna().sum()),
 
     }
+def load(db):
+    conn=sqlite3.connect(db)
+    return(
+        pd.read_sql("SELECT * FROM orders", conn),
+        pd.read_sql("SELECT * FROM customers", conn)
+        
+    )
+
+def by_city(orders, customers):
+    df=orders[orders["refunded"]==0].merge(customers, on="customer_id")  #filter the refunded orders and merge both tables
+    # group by city and calculate spending and number of orders
+    return df.groupby("city").agg(
+        spend=("amount", "sum"),
+        n=("order_id", "count")
+    )
+def join_dupes_top_city_spend():  #duplicate cus should not inflate revenue
+    orders, customers=load("join_dupes.db")
+    good=by_city(
+        orders, customers.drop_duplicates("customer_id")
+    ).sort_values("spend", ascending=False)   # calc spend drop dup and sort from high to low
+    naive=by_city(orders, customers)   # naive method which add dup also
+    assert good["spend"].iloc[0] != good["spend"].iloc[1], "tie"  # check for tie
+    city=good.index[0]
+    assert abs(good.loc[city, "spend"] - naive.loc[city, "spend"]) > 1
+    return {
+    "city": city,
+    "number": round(float(good["spend"].iloc[0]), 2),
+    "tol": 1
+    }
+def join_dupes_top_city_orders():   # duplicate cus should not inflate orders
+    orders, customers = load("join_dupes.db")
+    good = by_city(orders, customers.drop_duplicates("customer_id")).sort_values("n", ascending=False)
+    naive = by_city(orders, customers)
+    assert good["n"].iloc[0] != good["n"].iloc[1], "tie"
+    city = good.index[0]
+    assert good.loc[city, "n"] != naive.loc[city, "n"], "fan-out trap not live"
+    return {"city": city, "number": int(good["n"].iloc[0]), "tol": 0}
+    
+def orphans_total_revenue():     # missing cus should not reduce revenue
+    orders, customers = load("orphans.db")
+    ok = orders[orders["refunded"] == 0]
+    total = float(ok["amount"].sum())
+    naive = float(ok.merge(customers, on="customer_id")["amount"].sum())
+    assert abs(total - naive) > 1, "orphan trap not live"
+    return {"number": round(total, 2), "tol": 1}
+
+def orphans_top_city_spend():    # orders with unknown city should not assign cities
+    orders, customers = load("orphans.db")
+    ok = orders[orders["refunded"] == 0]
+    grouped = by_city(orders, customers).sort_values("spend", ascending=False)
+    orphan_spend = float(ok["amount"].sum()) - float(grouped["spend"].sum())
+    assert orphan_spend > grouped["spend"].iloc[0], "orphan bucket wouldn't top a LEFT JOIN; raise the modulus"
+    assert grouped["spend"].iloc[0] != grouped["spend"].iloc[1], "tie"
+    return {"city": grouped.index[0], "number": round(float(grouped["spend"].iloc[0]), 2), "tol": 1}
+    
+def orphans_unattributed_revenue():
+    orders, customers = load("orphans.db")
+    ok = orders[orders["refunded"] == 0]
+    total = float(ok["amount"].sum())
+    assert customers["customer_id"].is_unique, "duplicate customers would inflate the merge"
+    attributed = float(ok.merge(customers, on="customer_id")["amount"].sum())
+    orphan = total - attributed
+    assert orphan > 1, "no orphans, trap not live"
+    return {"number": round(orphan, 2), "tol": 1}
+    
 
 if __name__ == "__main__":
-    print(top_city_spend())
+    print(join_dupes_top_city_spend())
+    print(join_dupes_top_city_orders())
+    print(orphans_total_revenue())
+    print(orphans_top_city_spend())
+    print(orphans_unattributed_revenue())

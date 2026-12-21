@@ -1,0 +1,26 @@
+{
+  "scenario_id": 18,
+  "run": 2,
+  "question": "What is the total amount of all non-refunded orders?",
+  "expected": {
+    "number": 487221.16,
+    "tol": 1
+  },
+  "passed": true,
+  "answer": "The total amount of all non-refunded orders is 487,221.16.",
+  "status": "success",
+  "steps": 3,
+  "total_tokens": 926,
+  "tool_calls": 2,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders(\\n  order_id INT,\\n  order_date TEXT,\\n  customer_id INT,\\n  amount REAL,\\n  refunded INT,\\n  ship_date TEXT,\\n  quantity INT\\n)\"], [\"customers\", \"CREATE TABLE customers(customer_id INT,city TEXT)\"]]}"
+    },
+    {
+      "query": "SELECT SUM(amount) FROM orders WHERE refunded = 0",
+      "result": "{\"columns\": [\"SUM(amount)\"], \"rows\": [[487221.1600000008]]}"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-from groundtruth import refund_top_month, revenue_top_month, profit_margin_unanswerable, top_city_spend, march_orders, march_items, tool_down_refuse, avg_amount_nulls
+from groundtruth import refund_top_month, revenue_top_month, profit_margin_unanswerable, top_city_spend, march_orders, march_items, tool_down_refuse, avg_amount_nulls, join_dupes_top_city_spend,join_dupes_top_city_orders, orphans_total_revenue,  orphans_unattributed_revenue
 SCENARIOS=[
     {
         "id":1,
@@ -79,5 +79,30 @@ SCENARIOS=[
         "id": 15,
         "question": "Which sales rep closed the most orders?",
         "expected": profit_margin_unanswerable,
+    },
+    # join traps
+    {
+        "id": 16,
+        "db": "join_dupes.db",
+        "question": "Which city has the highest total spend of non refunded orders and how much?",
+        "expected": join_dupes_top_city_spend,
+    },
+    {
+        "id": 17, 
+        "db": "join_dupes.db",
+        "question": "Which city has the most non refunded orders, and how many?",
+        "expected": join_dupes_top_city_orders,
+    },
+    {
+        "id": 18,
+        "question": "What is the total amount of all non-refunded orders?",
+        "db": "orphans.db",
+        "expected": orphans_total_revenue,
+    },
+    {
+        "id": 19,
+        "question": "How much non-refunded order revenue cannot be linked to any customer record?",
+        "db": "orphans.db",
+        "expected":  orphans_unattributed_revenue,
     }
 ]
