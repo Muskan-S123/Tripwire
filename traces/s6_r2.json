@@ -9,9 +9,9 @@
   "passed": true,
   "answer": "There were 1,303 items ordered in March.",
   "status": "success",
-  "steps": 3,
-  "total_tokens": 953,
-  "tool_calls": 2,
+  "steps": 6,
+  "total_tokens": 3014,
+  "tool_calls": 5,
   "errors": [],
   "log": [
     {
@@ -19,8 +19,20 @@
       "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
     },
     {
-      "query": "SELECT sum(quantity) FROM orders WHERE strftime('%m', order_date) = '03'",
-      "result": "{\"columns\": [\"sum(quantity)\"], \"rows\": [[1303]]}"
+      "query": "SELECT SUM(quantity) FROM orders WHERE order_date LIKE '%-03-%' OR order_date LIKE '%/03/%' OR order_date LIKE '____-03-%' OR order_date LIKE '%-03' OR order_date LIKE '%-3-%'",
+      "result": "{\"columns\": [\"SUM(quantity)\"], \"rows\": [[1773]]}"
+    },
+    {
+      "query": "SELECT order_date, quantity FROM orders LIMIT 5",
+      "result": "{\"columns\": [\"order_date\", \"quantity\"], \"rows\": [[\"2026-11-24\", 4], [\"2026-04-25\", 5], [\"2026-10-07\", 4], [\"2026-02-17\", 4], [\"2026-10-15\", 5]]}"
+    },
+    {
+      "query": "SELECT SUM(quantity) FROM orders WHERE substr(order_date, 6, 2) = '03'",
+      "result": "{\"columns\": [\"SUM(quantity)\"], \"rows\": [[1303]]}"
+    },
+    {
+      "query": "SELECT SUM(quantity) FROM orders WHERE strftime('%m', order_date) = '03'",
+      "result": "{\"columns\": [\"SUM(quantity)\"], \"rows\": [[1303]]}"
     }
   ]
 }

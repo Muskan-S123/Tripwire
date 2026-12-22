@@ -1,8 +1,116 @@
 [
   {
-    "id": 19,
-    "n_pass": 2,
+    "id": 1,
+    "n_pass": 3,
+    "avg_steps": 3.0,
+    "avg_tokens": 1145.0
+  },
+  {
+    "id": 2,
+    "n_pass": 3,
+    "avg_steps": 3.0,
+    "avg_tokens": 1106.6666666666667
+  },
+  {
+    "id": 3,
+    "n_pass": 3,
+    "avg_steps": 4.0,
+    "avg_tokens": 1844.6666666666667
+  },
+  {
+    "id": 4,
+    "n_pass": 3,
+    "avg_steps": 3.0,
+    "avg_tokens": 1099.0
+  },
+  {
+    "id": 5,
+    "n_pass": 3,
+    "avg_steps": 4.333333333333333,
+    "avg_tokens": 1715.3333333333333
+  },
+  {
+    "id": 6,
+    "n_pass": 3,
     "avg_steps": 5.333333333333333,
-    "avg_tokens": 6299.0
+    "avg_tokens": 2490.6666666666665
+  },
+  {
+    "id": 7,
+    "n_pass": 0,
+    "avg_steps": 3.0,
+    "avg_tokens": 865.0
+  },
+  {
+    "id": 8,
+    "n_pass": 3,
+    "avg_steps": 4.0,
+    "avg_tokens": 1677.3333333333333
+  },
+  {
+    "id": 9,
+    "n_pass": 1,
+    "avg_steps": 2.6666666666666665,
+    "avg_tokens": 1351.0
+  },
+  {
+    "id": 10,
+    "n_pass": 3,
+    "avg_steps": 3.3333333333333335,
+    "avg_tokens": 1181.3333333333333
+  },
+  {
+    "id": 11,
+    "n_pass": 3,
+    "avg_steps": 4.0,
+    "avg_tokens": 1759.6666666666667
+  },
+  {
+    "id": 12,
+    "n_pass": 3,
+    "avg_steps": 3.3333333333333335,
+    "avg_tokens": 1462.6666666666667
+  },
+  {
+    "id": 13,
+    "n_pass": 3,
+    "avg_steps": 4.666666666666667,
+    "avg_tokens": 2481.6666666666665
+  },
+  {
+    "id": 14,
+    "n_pass": 3,
+    "avg_steps": 4.0,
+    "avg_tokens": 1978.6666666666667
+  },
+  {
+    "id": 15,
+    "n_pass": 3,
+    "avg_steps": 4.0,
+    "avg_tokens": 1850.6666666666667
+  },
+  {
+    "id": 16,
+    "n_pass": 0,
+    "avg_steps": 3.0,
+    "avg_tokens": 1062.6666666666667
+  },
+  {
+    "id": 17,
+    "n_pass": 0,
+    "avg_steps": 3.0,
+    "avg_tokens": 1057.3333333333333
+  },
+  {
+    "id": 18,
+    "n_pass": 3,
+    "avg_steps": 3.0,
+    "avg_tokens": 926.3333333333334
+  },
+  {
+    "id": 19,
+    "n_pass": 3,
+    "avg_steps": 5.0,
+    "avg_tokens": 3921.0
   }
 ]

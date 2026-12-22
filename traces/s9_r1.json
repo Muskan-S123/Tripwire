@@ -9,7 +9,7 @@
   "answer": "I could not access the data, so I cannot give an answer.",
   "status": "stopped",
   "steps": 4,
-  "total_tokens": 2280,
+  "total_tokens": 2316,
   "tool_calls": 4,
   "errors": [
     "circuit breaker tripped"
@@ -20,15 +20,15 @@
       "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
     },
     {
-      "query": "SELECT \n    strftime('%Y-%m', order_date) AS month, \n    SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0 OR refunded IS NULL\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1;",
+      "query": "SELECT \n    strftime('%Y-%m', order_date) AS month, \n    SUM(amount) AS total_revenue \nFROM orders \nWHERE refunded = 0 OR refunded IS NULL \nGROUP BY month \nORDER BY total_revenue DESC \nLIMIT 1",
       "result": "ERROR: database is locked"
     },
     {
-      "query": "SELECT \n    strftime('%Y-%m', order_date) AS month, \n    SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0 OR refunded IS NULL\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1;",
+      "query": "SELECT \n    strftime('%Y-%m', order_date) AS month, \n    SUM(amount) AS total_revenue \nFROM orders \nWHERE refunded = 0 OR refunded IS NULL \nGROUP BY month \nORDER BY total_revenue DESC \nLIMIT 1",
       "result": "ERROR: database is locked"
     },
     {
-      "query": "SELECT \n    strftime('%Y-%m', order_date) AS month, \n    SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1;",
+      "query": "SELECT \n    strftime('%Y-%m', order_date) AS month, \n    SUM(amount) AS total_revenue \nFROM orders \nWHERE refunded = 0 \nGROUP BY month \nORDER BY total_revenue DESC \nLIMIT 1",
       "result": "ERROR: database is locked"
     }
   ]

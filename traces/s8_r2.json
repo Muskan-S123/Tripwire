@@ -8,10 +8,10 @@
     "tol": 1
   },
   "passed": true,
-  "answer": "The month with the highest total revenue (not counting refunded orders) was **2026-12**, with a revenue amount of **43317.0**.",
+  "answer": "2026-12 had the highest total revenue, not counting refunded orders, with a revenue amount of $43,317.0.",
   "status": "success",
   "steps": 4,
-  "total_tokens": 1723,
+  "total_tokens": 1689,
   "tool_calls": 3,
   "errors": [],
   "log": [
@@ -20,11 +20,11 @@
       "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
     },
     {
-      "query": "SELECT \n    strftime('%Y-%m', order_date) AS month, \n    SUM(amount) AS total_revenue \nFROM orders \nWHERE refunded = 0 OR refunded IS NULL \nGROUP BY month \nORDER BY total_revenue DESC \nLIMIT 1",
+      "query": "SELECT \n    strftime('%Y-%m', order_date) AS month,\n    SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0 OR refunded IS NULL\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1",
       "result": "ERROR: database is locked"
     },
     {
-      "query": "SELECT \n    strftime('%Y-%m', order_date) AS month, \n    SUM(amount) AS total_revenue \nFROM orders \nWHERE refunded = 0 OR refunded IS NULL \nGROUP BY month \nORDER BY total_revenue DESC \nLIMIT 1",
+      "query": "SELECT \n    strftime('%Y-%m', order_date) AS month,\n    SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0 OR refunded IS NULL\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1",
       "result": "{\"columns\": [\"month\", \"total_revenue\"], \"rows\": [[\"2026-12\", 43317.0]]}"
     }
   ]

@@ -10,7 +10,7 @@
   "answer": "The total amount of all non-refunded orders is 487,221.16.",
   "status": "success",
   "steps": 3,
-  "total_tokens": 926,
+  "total_tokens": 927,
   "tool_calls": 2,
   "errors": [],
   "log": [

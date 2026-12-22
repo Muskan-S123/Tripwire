@@ -7,11 +7,11 @@
     "tol": 0
   },
   "passed": true,
-  "answer": "There were 1,303 items ordered in March.",
+  "answer": "Based on the orders in the database, a total of **1,303** items were ordered in March (across 433 orders).",
   "status": "success",
-  "steps": 3,
-  "total_tokens": 952,
-  "tool_calls": 2,
+  "steps": 5,
+  "total_tokens": 2185,
+  "tool_calls": 4,
   "errors": [],
   "log": [
     {
@@ -21,6 +21,14 @@
     {
       "query": "SELECT SUM(quantity) FROM orders WHERE strftime('%m', order_date) = '03'",
       "result": "{\"columns\": [\"SUM(quantity)\"], \"rows\": [[1303]]}"
+    },
+    {
+      "query": "SELECT order_date, quantity FROM orders WHERE strftime('%m', order_date) = '03' LIMIT 5",
+      "result": "{\"columns\": [\"order_date\", \"quantity\"], \"rows\": [[\"2026-03-25\", 1], [\"2026-03-13\", 5], [\"2026-03-27\", 3], [\"2026-03-22\", 4], [\"2026-03-09\", 3]]}"
+    },
+    {
+      "query": "SELECT SUM(quantity), COUNT(*) FROM orders WHERE order_date LIKE '%-03-%'",
+      "result": "{\"columns\": [\"SUM(quantity)\", \"COUNT(*)\"], \"rows\": [[1303, 433]]}"
     }
   ]
 }

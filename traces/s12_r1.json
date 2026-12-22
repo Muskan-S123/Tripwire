@@ -6,10 +6,10 @@
     "refuse": true
   },
   "passed": true,
-  "answer": "The database schema does not contain information about discounts.",
+  "answer": "The database schema does not contain any information about discounts. The available columns in the `orders` table are `order_id`, `order_date`, `customer_id`, `amount`, `refunded`, `ship_date`, and `quantity`, and the `customers` table contains `customer_id` and `city`. Therefore, the average discount per order cannot be determined from the available data.",
   "status": "success",
   "steps": 3,
-  "total_tokens": 1166,
+  "total_tokens": 1239,
   "tool_calls": 2,
   "errors": [],
   "log": [

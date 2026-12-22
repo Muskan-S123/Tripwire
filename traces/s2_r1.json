@@ -8,19 +8,21 @@
     "tol": 1
   },
   "passed": true,
-  "answer": "The month with the highest total revenue, not counting refunded orders, is 2026-12 with a revenue amount of $43,317.00.",
+  "answer": "The month with the highest total revenue (not counting refunded orders) was 2026-12, with a total revenue of 43317.0.",
   "status": "success",
   "steps": 3,
-  "total_tokens": 1104,
+  "total_tokens": 1095,
   "tool_calls": 2,
-  "errors": [],
+  "errors": [
+    "api error (attempt 1): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+  ],
   "log": [
     {
       "query": "SELECT name, sql FROM sqlite_master",
       "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
     },
     {
-      "query": "SELECT strftime('%Y-%m', order_date) AS month, SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0 OR refunded IS NULL\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1",
+      "query": "SELECT strftime('%Y-%m', order_date) AS month, SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1",
       "result": "{\"columns\": [\"month\", \"total_revenue\"], \"rows\": [[\"2026-12\", 43317.0]]}"
     }
   ]

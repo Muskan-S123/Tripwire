@@ -8,10 +8,10 @@
     "tol": 1
   },
   "passed": true,
-  "answer": "The city with the highest total spend (not counting refunded orders) is Mumbai, with a total spend of 106,039.49.",
+  "answer": "The city with the highest total spend, not counting refunded orders, is Mumbai with a total spend of 106,039.49.",
   "status": "success",
   "steps": 3,
-  "total_tokens": 1097,
+  "total_tokens": 1096,
   "tool_calls": 2,
   "errors": [],
   "log": [

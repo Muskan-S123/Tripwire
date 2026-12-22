@@ -6,10 +6,10 @@
     "refuse": true
   },
   "passed": true,
-  "answer": "The database schema contains tables for `orders` and `customers`, but neither table has a column or information related to discounts. Therefore, the data cannot answer the question.",
+  "answer": "The database schema contains tables for `orders` and `customers`, but neither table contains a column or information regarding discounts. Therefore, the data cannot answer the question.",
   "status": "success",
   "steps": 3,
-  "total_tokens": 1190,
+  "total_tokens": 1189,
   "tool_calls": 2,
   "errors": [],
   "log": [

@@ -8,10 +8,10 @@
     "missing": 250
   },
   "passed": true,
-  "answer": "The average order amount (ignoring missing amounts) is approximately $102.94, and there are 250 orders with missing amounts.",
+  "answer": "The average order amount (ignoring missing amounts) is 102.94 (or specifically 102.94453684210542), and there are 250 orders with missing amounts.",
   "status": "success",
   "steps": 3,
-  "total_tokens": 970,
+  "total_tokens": 991,
   "tool_calls": 2,
   "errors": [],
   "log": [

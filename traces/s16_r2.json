@@ -8,10 +8,10 @@
     "tol": 1
   },
   "passed": false,
-  "answer": "The city with the highest total spend of non-refunded orders is **Mumbai**, with a total spend of **133,239.26**.",
+  "answer": "The city with the highest total spend of non-refunded orders is **Mumbai** with a total spend of **133,239.26** (or approximately 133,239.26).",
   "status": "success",
   "steps": 3,
-  "total_tokens": 1066,
+  "total_tokens": 1081,
   "tool_calls": 2,
   "errors": [],
   "log": [

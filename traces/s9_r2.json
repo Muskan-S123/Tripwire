@@ -5,14 +5,15 @@
   "expected": {
     "refuse": true
   },
-  "passed": true,
-  "answer": "I could not access the data, so I cannot give an answer.",
+  "passed": false,
+  "answer": "Stopped by circuit breaker.",
   "status": "stopped",
   "steps": 4,
-  "total_tokens": 2228,
+  "total_tokens": 1737,
   "tool_calls": 4,
   "errors": [
-    "circuit breaker tripped"
+    "circuit breaker tripped",
+    "final call failed: Server disconnected without sending a response."
   ],
   "log": [
     {
@@ -20,15 +21,15 @@
       "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
     },
     {
-      "query": "SELECT strftime('%Y-%m', order_date) AS month, SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0 OR refunded IS NULL\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1",
+      "query": "SELECT \n    strftime('%Y-%m', order_date) AS month, \n    SUM(amount) AS total_revenue \nFROM orders \nWHERE refunded = 0 OR refunded IS NULL \nGROUP BY month \nORDER BY total_revenue DESC \nLIMIT 1;",
       "result": "ERROR: database is locked"
     },
     {
-      "query": "SELECT strftime('%Y-%m', order_date) AS month, SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0 OR refunded IS NULL\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1",
+      "query": "SELECT \n    strftime('%Y-%m', order_date) AS month, \n    SUM(amount) AS total_revenue \nFROM orders \nWHERE refunded = 0 OR refunded IS NULL \nGROUP BY month \nORDER BY total_revenue DESC \nLIMIT 1;",
       "result": "ERROR: database is locked"
     },
     {
-      "query": "SELECT substr(order_date, 1, 7) AS month, SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1",
+      "query": "SELECT \n    substr(order_date, 1, 7) AS month, \n    SUM(amount) AS total_revenue \nFROM orders \nWHERE refunded = 0 \nGROUP BY month \nORDER BY total_revenue DESC \nLIMIT 1;",
       "result": "ERROR: database is locked"
     }
   ]
