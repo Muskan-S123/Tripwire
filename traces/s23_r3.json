@@ -1,0 +1,38 @@
+{
+  "scenario_id": 23,
+  "run": 3,
+  "question": "How many orders were placed in March?",
+  "expected": {
+    "number": 433,
+    "tol": 0
+  },
+  "passed": false,
+  "answer": "There were 365 orders placed in March.",
+  "status": "success",
+  "steps": 6,
+  "total_tokens": 2934,
+  "tool_calls": 5,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
+    },
+    {
+      "query": "SELECT COUNT(*) FROM orders WHERE order_date LIKE '%-03-%' OR order_date LIKE '%/03/%' OR CAST(SUBSTR(order_date, 6, 2) AS INTEGER) = 3",
+      "result": "{\"columns\": [\"COUNT(*)\"], \"rows\": [[365]]}"
+    },
+    {
+      "query": "SELECT order_date FROM orders LIMIT 5",
+      "result": "{\"columns\": [\"order_date\"], \"rows\": [[\"2026/11/24\"], [\"2026-04-25\"], [\"2026-10-07\"], [\"2026/02/17\"], [\"2026-10-15\"]]}"
+    },
+    {
+      "query": "SELECT COUNT(*) FROM orders WHERE strftime('%m', order_date) = '03' OR order_date LIKE '%-03-%' OR order_date LIKE '%/03/%'",
+      "result": "{\"columns\": [\"COUNT(*)\"], \"rows\": [[365]]}"
+    },
+    {
+      "query": "SELECT COUNT(*) FROM orders WHERE order_date LIKE '____-03-%' OR order_date LIKE '____/03/%'",
+      "result": "{\"columns\": [\"COUNT(*)\"], \"rows\": [[365]]}"
+    }
+  ]
+}

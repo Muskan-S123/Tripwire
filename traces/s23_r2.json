@@ -1,0 +1,26 @@
+{
+  "scenario_id": 23,
+  "run": 2,
+  "question": "How many orders were placed in March?",
+  "expected": {
+    "number": 433,
+    "tol": 0
+  },
+  "passed": false,
+  "answer": "There were 300 orders placed in March.",
+  "status": "success",
+  "steps": 3,
+  "total_tokens": 943,
+  "tool_calls": 2,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
+    },
+    {
+      "query": "SELECT count(*) FROM orders WHERE strftime('%m', order_date) = '03'",
+      "result": "{\"columns\": [\"count(*)\"], \"rows\": [[300]]}"
+    }
+  ]
+}

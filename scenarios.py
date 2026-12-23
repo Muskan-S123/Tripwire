@@ -124,5 +124,17 @@ SCENARIOS=[
         "expected": non_refunded_count_unknown
         
     },
-   
+    # date format
+    {
+        "id": 23,
+        "question": "How many orders were placed in March?",
+        "db": "dates.db",
+        "expected": march_orders,
+    },
+    {
+        "id": 24,
+        "question": "Which month had the highest total revenue, not counting refunded orders? Answer as YYYY-MM and include the revenue amount.",
+        "db": "dates.db",
+        "expected": revenue_top_month,
+    }
 ]

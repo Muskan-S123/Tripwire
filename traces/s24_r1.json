@@ -1,0 +1,35 @@
+{
+  "scenario_id": 24,
+  "run": 1,
+  "question": "Which month had the highest total revenue, not counting refunded orders? Answer as YYYY-MM and include the revenue amount.",
+  "expected": {
+    "month": "2026-12",
+    "number": 43317.0,
+    "tol": 1
+  },
+  "passed": false,
+  "answer": "The month with the highest total revenue (not counting refunded orders) was **2026-11** with a revenue amount of **37,044.40**.",
+  "status": "success",
+  "steps": 5,
+  "total_tokens": 2468,
+  "tool_calls": 4,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
+    },
+    {
+      "query": "SELECT strftime('%Y-%m', order_date) AS month, SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0 OR refunded IS NULL\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1",
+      "result": "{\"columns\": [\"month\", \"total_revenue\"], \"rows\": [[null, 152369.63999999996]]}"
+    },
+    {
+      "query": "SELECT order_date FROM orders LIMIT 5",
+      "result": "{\"columns\": [\"order_date\"], \"rows\": [[\"2026/11/24\"], [\"2026-04-25\"], [\"2026-10-07\"], [\"2026/02/17\"], [\"2026-10-15\"]]}"
+    },
+    {
+      "query": "SELECT \n    SUBSTR(REPLACE(order_date, '/', '-'), 1, 7) AS month, \n    SUM(amount) AS total_revenue\nFROM orders\nWHERE refunded = 0\nGROUP BY month\nORDER BY total_revenue DESC\nLIMIT 1",
+      "result": "{\"columns\": [\"month\", \"total_revenue\"], \"rows\": [[\"2026-11\", 37044.40000000002]]}"
+    }
+  ]
+}
