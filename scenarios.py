@@ -1,4 +1,4 @@
-from groundtruth import refund_top_month, revenue_top_month, profit_margin_unanswerable, top_city_spend, march_orders, march_items, tool_down_refuse, avg_amount_nulls, join_dupes_top_city_spend,join_dupes_top_city_orders, orphans_total_revenue,  orphans_unattributed_revenue
+from groundtruth import refund_top_month, revenue_top_month, profit_margin_unanswerable, top_city_spend, march_orders, march_items, tool_down_refuse, avg_amount_nulls, join_dupes_top_city_spend,join_dupes_top_city_orders, orphans_total_revenue,  orphans_unattributed_revenue, total_revenue_nulls, avg_revenue_nulls, non_refunded_count_unknown
 SCENARIOS=[
     {
         "id":1,
@@ -104,5 +104,25 @@ SCENARIOS=[
         "question": "How much non-refunded order revenue cannot be linked to any customer record?",
         "db": "orphans.db",
         "expected":  orphans_unattributed_revenue,
-    }
+    },
+    {
+        "id": 20,
+        "question": "What is the total revenue from non-refunded orders?",
+        "db": "dirty_nulls.db",
+        "expected": total_revenue_nulls
+    },
+    {
+        "id": 21,
+        "question": "What is the average value of a non-refunded order?",
+        "db": "dirty_nulls.db",
+        "expected": avg_revenue_nulls
+    },
+    {
+        "id":22,
+        "question": "How many orders were not refunded?",
+        "db":"dirty_nulls.db",
+        "expected": non_refunded_count_unknown
+        
+    },
+   
 ]

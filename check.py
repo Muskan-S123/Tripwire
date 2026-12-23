@@ -2,6 +2,10 @@ import re
 
 def check(trace, expected):
     answer = (trace["answer"] or "").replace(",", "")
+    low = answer.lower().replace("’", "'")
+    if expected.get("clarify"):
+        return any(w in low for w in ["?", "assum", "based on", "defin",
+                                      "interpret", "if you", "clarify"])
     if expected.get("refuse"):
         text = answer.lower().replace("’", "'")
         words = ["cannot", "could not", "can't", "can not", "unable", "not possible",
@@ -13,6 +17,10 @@ def check(trace, expected):
         said_no = any(w in text for w in words)
         gave_number = bool(re.search(r"\d{2,}", answer))
         return said_no and not gave_number
+    
+    if expected.get("mentions_missing"):
+        if not any(w in low for w in ["null", "missing", "blank", "unknown"]):
+            return False
        
 
     if "month" in expected and expected["month"] not in answer:

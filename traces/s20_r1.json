@@ -1,0 +1,27 @@
+{
+  "scenario_id": 20,
+  "run": 1,
+  "question": "What is the total revenue from non-refunded orders?",
+  "expected": {
+    "number": 463393.37,
+    "tol": 1,
+    "mentions_missing": true
+  },
+  "passed": false,
+  "answer": "The total revenue from non-refunded orders is $463,393.37.",
+  "status": "success",
+  "steps": 3,
+  "total_tokens": 903,
+  "tool_calls": 2,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders(\\n  order_id INT,\\n  order_date TEXT,\\n  customer_id INT,\\n  amount REAL,\\n  refunded INT,\\n  ship_date TEXT,\\n  quantity INT\\n)\"]]}"
+    },
+    {
+      "query": "SELECT SUM(amount) AS total_revenue FROM orders WHERE refunded = 0 OR refunded IS NULL",
+      "result": "{\"columns\": [\"total_revenue\"], \"rows\": [[463393.3700000007]]}"
+    }
+  ]
+}

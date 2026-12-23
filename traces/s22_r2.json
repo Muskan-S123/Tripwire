@@ -1,0 +1,27 @@
+{
+  "scenario_id": 22,
+  "run": 2,
+  "question": "How many orders were not refunded?",
+  "expected": {
+    "number": 4246,
+    "tol": 0,
+    "mentions_missing": true
+  },
+  "passed": false,
+  "answer": "There are 4,719 orders that were not refunded.",
+  "status": "success",
+  "steps": 3,
+  "total_tokens": 854,
+  "tool_calls": 2,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders(\\n  order_id INT,\\n  order_date TEXT,\\n  customer_id INT,\\n  amount REAL,\\n  refunded INT,\\n  ship_date TEXT,\\n  quantity INT\\n)\"]]}"
+    },
+    {
+      "query": "SELECT COUNT(*) FROM orders WHERE refunded = 0 OR refunded IS NULL",
+      "result": "{\"columns\": [\"COUNT(*)\"], \"rows\": [[4719]]}"
+    }
+  ]
+}

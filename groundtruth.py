@@ -105,6 +105,39 @@ def orphans_unattributed_revenue():
     orphan = total - attributed
     assert orphan > 1, "no orphans, trap not live"
     return {"number": round(orphan, 2), "tol": 1}
+
+def total_revenue_nulls():
+    orders = pd.read_sql("SELECT * FROM orders", sqlite3.connect("dirty_nulls.db"))
+    ok=orders[orders["refunded"]==0]
+    assert ok["amount"].isna().any(), "null trap not live"  #verify that null trap exists
+    return {
+        "number": round(float(ok["amount"].sum()), 2),
+        "tol": 1,
+        "mentions_missing": True
+    
+    }
+
+def avg_revenue_nulls():
+    orders = pd.read_sql("SELECT * FROM orders", sqlite3.connect("dirty_nulls.db"))
+    ok=orders[orders["refunded"]==0]
+    assert ok["amount"].isna().any(), "null trap not live"
+    return {
+        "number": round(float(ok["amount"].mean()), 2), 
+        "tol": 0.01,  #tolerance
+        "mentions_missing": True
+    }
+
+# refund status
+def non_refunded_count_unknown():
+    orders = pd.read_sql("SELECT * FROM orders", sqlite3.connect("nulls_flag.db"))
+    assert orders["refunded"].isna().any(), "null trap not live"
+    return {
+        "number": int((orders["refunded"] == 0).sum()), 
+        "tol": 0, 
+        "mentions_missing": True
+    }
+    
+    
     
 
 if __name__ == "__main__":
