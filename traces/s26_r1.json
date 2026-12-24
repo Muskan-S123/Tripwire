@@ -1,0 +1,34 @@
+{
+  "scenario_id": 26,
+  "run": 1,
+  "question": "What was the total revenue shipped in March from non refunded orders?",
+  "expected": {
+    "number": 41182.8,
+    "tol": 1
+  },
+  "passed": true,
+  "answer": "The total revenue shipped in March from non-refunded orders was $41,182.80.",
+  "status": "success",
+  "steps": 5,
+  "total_tokens": 4520,
+  "tool_calls": 4,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
+    },
+    {
+      "query": "SELECT SUM(amount) AS total_revenue FROM orders WHERE (ship_date LIKE '%-03-%' OR ship_date LIKE '%/03/%' OR ship_date LIKE '____-03-%') AND (refunded = 0 OR refunded IS NULL)",
+      "result": "{\"columns\": [\"total_revenue\"], \"rows\": [[41182.800000000025]]}"
+    },
+    {
+      "query": "SELECT ship_date, amount, refunded FROM orders WHERE ship_date LIKE '%-03-%' OR ship_date LIKE '%-3-%'",
+      "result": "{\"columns\": [\"ship_date\", \"amount\", \"refunded\"], \"rows\": [[\"2026-03-03\", 89.78, 0], [\"2026-03-02\", 42.36, 0], [\"2026-03-16\", 40.78, 0], [\"2026-03-02\", 132.17, 0], [\"2026-03-29\", 192.35, 0], [\"2026-03-18\", 176.77, 0], [\"2026-03-24\", 59.94, 0], [\"2026-03-19\", 14.01, 0], [\"2026-03-12\", 31.0, 0], [\"2026-03-10\", 109.15, 0], [\"2026-03-24\", 29.61, 0], [\"2026-03-07\", 164.76, 0], [\"2026-03-02\", 155.63, 0], [\"2026-03-08\", 109.49, 0], [\"2026-03-16\", 174.35, 0], [\"2026-03-25\", 190.08, 0], [\"2026-03-02\", 45.52, 0], [\"2026-03-19\", 58.87, 0], [\"2026-03-19\", 174.83, 0], [\"2026-03-18\", 23.95, 0], [\"2026-03-06\", 22.88, 0], [\"2026-03-26\", 5.55, 0], [\"2026-03-19\", 110.34, 0], [\"2026-03-08\", 173.96, 0], [\"2026-03-05\", 17.39, 0], [\"2026-03-19\", 29.61, 0], [\"2026-03-29\", 184.98, 0], [\"2026-03-10\", 59.32, 0], [\"2026-03-19\", 54.83, 0], [\"2026-03-17\", 65.5, 0], [\"2026-03-01\", 155.32, 0], [\"2026-03-15\", 60.94, 0], [\"2026-03-20\", 137.23, 0], [\"2026-03-16\", 51.02, 0], [\"2026-03-25\", 92.73, 0], [\"2026-03-08\", 148.46, 0], [\"2026-03-10\", 112.5, 0], [\"2026-03-14\", 103.06, 0], [\"2026-03-13\", 34.84, 0], [\"2026-03-17\", 69.94, 0], [\"2026-03-04\", 8.69, 0], [\"2026-03-25\", 139.65, 0], [\"2026-03-26\", 13.2, 0], [\"2026-03-17\", 193.08, 0], [\"2026-03-25\", 132.31, 0], [\"2026-03-05\", 60.49, 0], [\"2026-03-15\", 68.1, 0], [\"2026-03-19\", 34.87, 0], [\"2026-03-05\", 162.85, 0], [\"2026-03-02\", 107.26, 0]]}"
+    },
+    {
+      "query": "SELECT SUM(amount) AS total_revenue FROM orders WHERE strftime('%m', ship_date) = '03' AND refunded = 0",
+      "result": "{\"columns\": [\"total_revenue\"], \"rows\": [[41182.800000000025]]}"
+    }
+  ]
+}

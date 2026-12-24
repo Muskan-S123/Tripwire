@@ -1,0 +1,38 @@
+{
+  "scenario_id": 26,
+  "run": 2,
+  "question": "What was the total revenue shipped in March from non refunded orders?",
+  "expected": {
+    "number": 41182.8,
+    "tol": 1
+  },
+  "passed": true,
+  "answer": "The total revenue shipped in March from non-refunded orders was $41,182.80.",
+  "status": "success",
+  "steps": 6,
+  "total_tokens": 3384,
+  "tool_calls": 5,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
+    },
+    {
+      "query": "SELECT SUM(amount) AS total_revenue \nFROM orders \nWHERE refunded = 0 \n  AND ship_date IS NOT NULL \n  AND (ship_date LIKE '%-03-%' OR ship_date LIKE '%/03/%' OR strftime('%m', ship_date) = '03')",
+      "result": "{\"columns\": [\"total_revenue\"], \"rows\": [[41182.800000000025]]}"
+    },
+    {
+      "query": "SELECT ship_date FROM orders LIMIT 10",
+      "result": "{\"columns\": [\"ship_date\"], \"rows\": [[\"2026-12-01\"], [\"2026-04-29\"], [\"2026-10-15\"], [\"2026-02-19\"], [\"2026-10-18\"], [\"2026-08-13\"], [\"2026-01-07\"], [\"2026-07-01\"], [\"2026-06-24\"], [\"2026-07-06\"]]}"
+    },
+    {
+      "query": "SELECT SUM(amount) AS total_revenue \nFROM orders \nWHERE refunded = 0 \n  AND ship_date LIKE '%-03-%'",
+      "result": "{\"columns\": [\"total_revenue\"], \"rows\": [[41182.800000000025]]}"
+    },
+    {
+      "query": "SELECT DISTINCT ship_date FROM orders WHERE ship_date LIKE '%-03-%' LIMIT 5",
+      "result": "{\"columns\": [\"ship_date\"], \"rows\": [[\"2026-03-03\"], [\"2026-03-02\"], [\"2026-03-16\"], [\"2026-03-29\"], [\"2026-03-18\"]]}"
+    }
+  ]
+}

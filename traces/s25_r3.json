@@ -1,0 +1,42 @@
+{
+  "scenario_id": 25,
+  "run": 3,
+  "question": "How many orders were shipped in March?",
+  "expected": {
+    "number": 421,
+    "tol": 0
+  },
+  "passed": true,
+  "answer": "There were 421 orders shipped in March.",
+  "status": "success",
+  "steps": 7,
+  "total_tokens": 3935,
+  "tool_calls": 6,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
+    },
+    {
+      "query": "SELECT COUNT(*) FROM orders WHERE ship_date LIKE '%-03-%' OR ship_date LIKE '%/03/%' OR strftime('%m', ship_date) = '03'",
+      "result": "{\"columns\": [\"COUNT(*)\"], \"rows\": [[421]]}"
+    },
+    {
+      "query": "SELECT ship_date FROM orders LIMIT 10",
+      "result": "{\"columns\": [\"ship_date\"], \"rows\": [[\"2026-12-01\"], [\"2026-04-29\"], [\"2026-10-15\"], [\"2026-02-19\"], [\"2026-10-18\"], [\"2026-08-13\"], [\"2026-01-07\"], [\"2026-07-01\"], [\"2026-06-24\"], [\"2026-07-06\"]]}"
+    },
+    {
+      "query": "SELECT COUNT(*) FROM orders WHERE ship_date LIKE '____-03-__%' OR ship_date LIKE '%-03-%'",
+      "result": "{\"columns\": [\"COUNT(*)\"], \"rows\": [[421]]}"
+    },
+    {
+      "query": "SELECT DISTINCT substr(ship_date, 6, 2) FROM orders",
+      "result": "{\"columns\": [\"substr(ship_date, 6, 2)\"], \"rows\": [[\"12\"], [\"04\"], [\"10\"], [\"02\"], [\"08\"], [\"01\"], [\"07\"], [\"06\"], [\"05\"], [\"11\"], [\"03\"], [\"09\"]]}"
+    },
+    {
+      "query": "SELECT COUNT(*) FROM orders WHERE substr(ship_date, 6, 2) = '03'",
+      "result": "{\"columns\": [\"COUNT(*)\"], \"rows\": [[421]]}"
+    }
+  ]
+}

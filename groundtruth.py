@@ -136,6 +136,20 @@ def non_refunded_count_unknown():
         "tol": 0, 
         "mentions_missing": True
     }
+def shipped_march_orders():
+    orders = pd.read_sql("SELECT * FROM orders", sqlite3.connect("shop.db"))
+    n = int(orders["ship_date"].str.startswith("2026-03").sum())
+    assert n != march_orders()["number"], "wrong-column trap not live"
+    return {"number": n, "tol": 0}
+
+def shipped_march_revenue():
+    orders = pd.read_sql("SELECT * FROM orders", sqlite3.connect("shop.db"))
+    ok = orders[orders["refunded"] == 0]
+    good = float(ok.loc[ok["ship_date"].str.startswith("2026-03"), "amount"].sum())
+    naive = float(ok.loc[ok["order_date"].str.startswith("2026-03"), "amount"].sum())
+    assert abs(good - naive) > 1, "wrong-column trap not live"
+    return {"number": round(good, 2), "tol": 1}
+    
     
     
     

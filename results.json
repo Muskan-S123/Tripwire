@@ -1,8 +1,8 @@
 [
   {
-    "id": 24,
-    "n_pass": 0,
-    "avg_steps": 6.0,
-    "avg_tokens": 4939.0
+    "id": 26,
+    "n_pass": 3,
+    "avg_steps": 5.666666666666667,
+    "avg_tokens": 3762.6666666666665
   }
 ]
