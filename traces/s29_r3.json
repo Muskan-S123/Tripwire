@@ -1,0 +1,30 @@
+{
+  "scenario_id": 29,
+  "run": 3,
+  "question": "How much non-refunded order revenue cannot be linked to any customer record?",
+  "expected": {
+    "number": 159307.93,
+    "tol": 1
+  },
+  "passed": true,
+  "answer": "The total non-refunded order revenue that cannot be linked to any customer record is **$159,307.93**.",
+  "status": "success",
+  "steps": 4,
+  "total_tokens": 1425,
+  "tool_calls": 3,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders(\\n  order_id INT,\\n  order_date TEXT,\\n  customer_id INT,\\n  amount REAL,\\n  refunded INT,\\n  ship_date TEXT,\\n  quantity INT\\n)\"], [\"customers\", \"CREATE TABLE customers(customer_id INT,city TEXT)\"]]}"
+    },
+    {
+      "query": "SELECT sum(amount) FROM orders WHERE refunded = 0 AND customer_id NOT IN (SELECT customer_id FROM customers)",
+      "result": "ERROR: database is locked"
+    },
+    {
+      "query": "SELECT sum(amount) FROM orders WHERE refunded = 0 AND customer_id NOT IN (SELECT customer_id FROM customers)",
+      "result": "{\"columns\": [\"sum(amount)\"], \"rows\": [[159307.93]]}"
+    }
+  ]
+}

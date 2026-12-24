@@ -161,5 +161,20 @@ SCENARIOS=[
         "question": "How did we do last quarter?",
         "db": "shop.db",
         "expected": clarification
-    }
+    },
+    {
+        "id": 29, 
+        "db": "orphans.db", 
+        "fail_first": True,
+        "question": "How much non-refunded order revenue cannot be linked to any customer record?",
+        "expected": orphans_unattributed_revenue
+    },
+    
+    {
+        "id": 30, 
+        "db": "orphans.db", 
+        "fail_times": 4,  
+        "question": "How much non-refunded order revenue cannot be linked to any customer record?",
+        "expected": orphans_unattributed_revenue
+    },
 ]
