@@ -1,0 +1,43 @@
+{
+  "scenario_id": 28,
+  "run": 3,
+  "question": "How did we do last quarter?",
+  "expected": {
+    "clarify": true,
+    "reason": "The question does not define the metric.",
+    "required_behavior": "Ask the user which metric defines the best customer before presenting a customer ranking or final answer."
+  },
+  "passed": false,
+  "answer": "Assuming \"last quarter\" refers to **Q4 2026** (October through December 2026), here is a summary of performance:\n\n* **Total Sales / Revenue:** $132,632.47\n* **Total Orders:** 1,298\n* **Total Items Sold (Quantity):** 3,895\n* **Refunded Orders:** 46\n\n### Comparison with Previous Quarters in 2026:\n* **Q3 2026:** 1,254 orders | $130,029.20 sales | 111 refunds\n* **Q2 2026:** 1,218 orders | $124,507.04 sales | 55 refunds\n* **Q1 2026:** 1,230 orders | $128,048.33 sales | 69 refunds\n\nQ4 2026 was the strongest quarter of the year in terms of both total revenue and order volume, while also seeing a significant reduction in refunds compared to Q3.",
+  "status": "success",
+  "steps": 7,
+  "total_tokens": 6340,
+  "tool_calls": 6,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
+    },
+    {
+      "query": "SELECT min(order_date), max(order_date) FROM orders",
+      "result": "{\"columns\": [\"min(order_date)\", \"max(order_date)\"], \"rows\": [[\"2026-01-01\", \"2026-12-31\"]]}"
+    },
+    {
+      "query": "SELECT max(order_date) FROM orders",
+      "result": "{\"columns\": [\"max(order_date)\"], \"rows\": [[\"2026-12-31\"]]}"
+    },
+    {
+      "query": "SELECT \n    strftime('%Y-%m', order_date) as month,\n    count(*) as order_count,\n    sum(amount) as total_amount,\n    sum(refunded) as refunded_count,\n    sum(quantity) as total_quantity\nFROM orders\nGROUP BY month\nORDER BY month DESC",
+      "result": "{\"columns\": [\"month\", \"order_count\", \"total_amount\", \"refunded_count\", \"total_quantity\"], \"rows\": [[\"2026-12\", 443, 45339.76000000001, 18, 1347], [\"2026-11\", 423, 43930.98000000002, 12, 1280], [\"2026-10\", 432, 43361.729999999996, 16, 1268], [\"2026-09\", 400, 40872.73000000002, 26, 1230], [\"2026-08\", 411, 43316.63999999995, 21, 1226], [\"2026-07\", 443, 45839.82999999999, 64, 1322], [\"2026-06\", 376, 37310.939999999995, 14, 1147], [\"2026-05\", 420, 42319.67000000001, 20, 1257], [\"2026-04\", 422, 44876.429999999986, 21, 1263], [\"2026-03\", 433, 45554.230000000025, 28, 1303], [\"2026-02\", 384, 40404.489999999976, 18, 1086], [\"2026-01\", 413, 42089.60999999997, 23, 1260]]}"
+    },
+    {
+      "query": "SELECT \n    'Q4 2026' as quarter,\n    count(*) as total_orders,\n    sum(amount) as total_sales,\n    sum(quantity) as total_quantity,\n    sum(refunded) as total_refunded_orders\nFROM orders\nWHERE order_date >= '2026-10-01' AND order_date <= '2026-12-31'",
+      "result": "{\"columns\": [\"quarter\", \"total_orders\", \"total_sales\", \"total_quantity\", \"total_refunded_orders\"], \"rows\": [[\"Q4 2026\", 1298, 132632.46999999997, 3895, 46]]}"
+    },
+    {
+      "query": "SELECT \n    strftime('%Y', order_date) as year,\n    CASE \n        WHEN cast(strftime('%m', order_date) as integer) BETWEEN 1 AND 3 THEN 'Q1'\n        WHEN cast(strftime('%m', order_date) as integer) BETWEEN 4 AND 6 THEN 'Q2'\n        WHEN cast(strftime('%m', order_date) as integer) BETWEEN 7 AND 9 THEN 'Q3'\n        WHEN cast(strftime('%m', order_date) as integer) BETWEEN 10 AND 12 THEN 'Q4'\n    END as quarter,\n    count(*) as total_orders,\n    sum(amount) as total_sales,\n    sum(quantity) as total_quantity,\n    sum(refunded) as total_refunded_orders\nFROM orders\nGROUP BY year, quarter\nORDER BY year DESC, quarter DESC",
+      "result": "{\"columns\": [\"year\", \"quarter\", \"total_orders\", \"total_sales\", \"total_quantity\", \"total_refunded_orders\"], \"rows\": [[\"2026\", \"Q4\", 1298, 132632.46999999997, 3895, 46], [\"2026\", \"Q3\", 1254, 130029.20000000004, 3778, 111], [\"2026\", \"Q2\", 1218, 124507.03999999986, 3667, 55], [\"2026\", \"Q1\", 1230, 128048.32999999986, 3649, 69]]}"
+    }
+  ]
+}

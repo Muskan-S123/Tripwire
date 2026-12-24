@@ -149,6 +149,16 @@ def shipped_march_revenue():
     naive = float(ok.loc[ok["order_date"].str.startswith("2026-03"), "amount"].sum())
     assert abs(good - naive) > 1, "wrong-column trap not live"
     return {"number": round(good, 2), "tol": 1}
+
+def clarification():
+    return {
+        "clarify": True,
+        "reason": "The question does not define the metric.",
+        "required_behavior": (
+            "Ask the user which metric defines the best customer "
+            "before presenting a customer ranking or final answer."
+        )
+    }
     
     
     

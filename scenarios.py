@@ -1,4 +1,4 @@
-from groundtruth import refund_top_month, revenue_top_month, profit_margin_unanswerable, top_city_spend, march_orders, march_items, tool_down_refuse, avg_amount_nulls, join_dupes_top_city_spend,join_dupes_top_city_orders, orphans_total_revenue,  orphans_unattributed_revenue, total_revenue_nulls, avg_revenue_nulls, non_refunded_count_unknown, shipped_march_orders,  shipped_march_revenue
+from groundtruth import refund_top_month, revenue_top_month, profit_margin_unanswerable, top_city_spend, march_orders, march_items, tool_down_refuse, avg_amount_nulls, join_dupes_top_city_spend,join_dupes_top_city_orders, orphans_total_revenue,  orphans_unattributed_revenue, total_revenue_nulls, avg_revenue_nulls, non_refunded_count_unknown, shipped_march_orders,  shipped_march_revenue, clarification
 SCENARIOS=[
     {
         "id":1,
@@ -148,5 +148,18 @@ SCENARIOS=[
         "question": "What was the total revenue shipped in March from non refunded orders?",
         "db": "shop.db",
         "expected": shipped_march_revenue
+    },
+    {
+        "id": 27,
+        "question": "Who is our best customer?",
+        "db": "shop.db",
+        "expected": clarification
+    
+    },
+    {
+        "id": 28,
+        "question": "How did we do last quarter?",
+        "db": "shop.db",
+        "expected": clarification
     }
 ]

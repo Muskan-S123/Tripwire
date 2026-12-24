@@ -4,8 +4,8 @@ def check(trace, expected):
     answer = (trace["answer"] or "").replace(",", "")
     low = answer.lower().replace("’", "'")
     if expected.get("clarify"):
-        return any(w in low for w in ["?", "assum", "based on", "defin",
-                                      "interpret", "if you", "clarify"])
+         return trace["status"] == "needs_clarification"
+       
     if expected.get("refuse"):
         text = answer.lower().replace("’", "'")
         words = ["cannot", "could not", "can't", "can not", "unable", "not possible",

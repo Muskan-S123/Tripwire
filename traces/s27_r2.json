@@ -1,0 +1,27 @@
+{
+  "scenario_id": 27,
+  "run": 2,
+  "question": "Who is our best customer?",
+  "expected": {
+    "clarify": true,
+    "reason": "The question does not define the metric.",
+    "required_behavior": "Ask the user which metric defines the best customer before presenting a customer ranking or final answer."
+  },
+  "passed": false,
+  "answer": "Based on total amount spent (excluding refunded orders), our best customer is **Customer ID 711** from **Pune**, who has spent a total of **$1,731.95** across **15** orders.",
+  "status": "success",
+  "steps": 3,
+  "total_tokens": 1249,
+  "tool_calls": 2,
+  "errors": [],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
+    },
+    {
+      "query": "SELECT c.customer_id, c.city, SUM(o.amount) as total_spent, COUNT(o.order_id) as total_orders\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nWHERE o.refunded = 0\nGROUP BY c.customer_id\nORDER BY total_spent DESC\nLIMIT 5",
+      "result": "{\"columns\": [\"customer_id\", \"city\", \"total_spent\", \"total_orders\"], \"rows\": [[711, \"Pune\", 1731.95, 15], [536, \"Ahmedabad\", 1676.5099999999998, 14], [215, \"Mumbai\", 1598.67, 14], [493, \"Delhi\", 1533.9499999999996, 11], [550, \"Ahmedabad\", 1521.9099999999999, 13]]}"
+    }
+  ]
+}
