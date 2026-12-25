@@ -10,7 +10,7 @@
   "answer": "There were 473 orders placed in March.",
   "status": "success",
   "steps": 3,
-  "total_tokens": 865,
+  "total_tokens": 866,
   "tool_calls": 2,
   "errors": [],
   "log": [

@@ -7,16 +7,24 @@
     "tol": 0
   },
   "passed": true,
-  "answer": "433 orders were placed in March.",
+  "answer": "There were 433 orders placed in March.",
   "status": "success",
-  "steps": 3,
-  "total_tokens": 941,
-  "tool_calls": 2,
+  "steps": 5,
+  "total_tokens": 2127,
+  "tool_calls": 4,
   "errors": [],
   "log": [
     {
       "query": "SELECT name, sql FROM sqlite_master",
       "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
+    },
+    {
+      "query": "SELECT COUNT(*) FROM orders WHERE order_date LIKE '%-03-%' OR order_date LIKE '%/03/%' OR order_date LIKE '____-03-%'",
+      "result": "{\"columns\": [\"COUNT(*)\"], \"rows\": [[433]]}"
+    },
+    {
+      "query": "SELECT order_date FROM orders LIMIT 5",
+      "result": "{\"columns\": [\"order_date\"], \"rows\": [[\"2026-11-24\"], [\"2026-04-25\"], [\"2026-10-07\"], [\"2026-02-17\"], [\"2026-10-15\"]]}"
     },
     {
       "query": "SELECT COUNT(*) FROM orders WHERE strftime('%m', order_date) = '03'",

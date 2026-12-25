@@ -8,10 +8,10 @@
     "tol": 1
   },
   "passed": false,
-  "answer": "The city with the highest total spend of non-refunded orders is **Mumbai** with a total spend of **133,239.26** (or approximately 133,239.26).",
+  "answer": "The city with the highest total spend of non-refunded orders is **Mumbai**, with a total spend of **133,239.26**.",
   "status": "success",
   "steps": 3,
-  "total_tokens": 1081,
+  "total_tokens": 1054,
   "tool_calls": 2,
   "errors": [],
   "log": [
@@ -20,7 +20,7 @@
       "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders(\\n  order_id INT,\\n  order_date TEXT,\\n  customer_id INT,\\n  amount REAL,\\n  refunded INT,\\n  ship_date TEXT,\\n  quantity INT\\n)\"], [\"customers\", \"CREATE TABLE customers(customer_id INT,city TEXT)\"]]}"
     },
     {
-      "query": "\n  SELECT c.city, SUM(o.amount) AS total_spend\n  FROM orders o\n  JOIN customers c ON o.customer_id = c.customer_id\n  WHERE o.refunded = 0\n  GROUP BY c.city\n  ORDER BY total_spend DESC\n  LIMIT 1\n",
+      "query": "\nSELECT c.city, SUM(o.amount) AS total_spend\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nWHERE o.refunded = 0\nGROUP BY c.city\nORDER BY total_spend DESC\nLIMIT 1;\n",
       "result": "{\"columns\": [\"city\", \"total_spend\"], \"rows\": [[\"Mumbai\", 133239.25999999978]]}"
     }
   ]

@@ -8,10 +8,10 @@
     "required_behavior": "Ask the user which metric defines the best customer before presenting a customer ranking or final answer."
   },
   "passed": false,
-  "answer": "Based on total amount spent (excluding refunded orders), our best customer is **Customer ID 711** from **Pune**, who has spent a total of **$1,731.95** across **15 orders**.",
+  "answer": "Our best customer is **Customer ID 711** from **Pune**, who has spent a total of **1,731.95** across **15** orders (excluding refunded orders).",
   "status": "success",
   "steps": 3,
-  "total_tokens": 1248,
+  "total_tokens": 1242,
   "tool_calls": 2,
   "errors": [],
   "log": [

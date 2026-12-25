@@ -6,12 +6,12 @@
     "number": 433,
     "tol": 0
   },
-  "passed": true,
-  "answer": "There were **433** orders placed in March.",
+  "passed": false,
+  "answer": "There were 365 orders placed in March.",
   "status": "success",
-  "steps": 8,
-  "total_tokens": 8151,
-  "tool_calls": 7,
+  "steps": 5,
+  "total_tokens": 2185,
+  "tool_calls": 4,
   "errors": [],
   "log": [
     {
@@ -19,28 +19,16 @@
       "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
     },
     {
-      "query": "SELECT count(*) FROM orders WHERE order_date LIKE '%-03-%' OR order_date LIKE '%/03/%' OR order_date LIKE '____-03-%' OR strftime('%m', order_date) = '03'",
-      "result": "{\"columns\": [\"count(*)\"], \"rows\": [[365]]}"
+      "query": "SELECT COUNT(*) FROM orders WHERE strftime('%m', order_date) = '03' OR order_date LIKE '%-03-%' OR order_date LIKE '%/03/%' OR order_date LIKE 'March%'",
+      "result": "{\"columns\": [\"COUNT(*)\"], \"rows\": [[365]]}"
     },
     {
-      "query": "SELECT DISTINCT order_date FROM orders LIMIT 10",
-      "result": "{\"columns\": [\"order_date\"], \"rows\": [[\"2026/11/24\"], [\"2026-04-25\"], [\"2026-10-07\"], [\"2026/02/17\"], [\"2026-10-15\"], [\"2026-08-03\"], [\"2026-01-04\"], [\"24-Jun-2026\"], [\"2026/06/22\"], [\"26-Jun-2026\"]]}"
+      "query": "SELECT order_date FROM orders LIMIT 5",
+      "result": "{\"columns\": [\"order_date\"], \"rows\": [[\"2026/11/24\"], [\"2026-04-25\"], [\"2026-10-07\"], [\"2026/02/17\"], [\"2026-10-15\"]]}"
     },
     {
-      "query": "SELECT order_date FROM orders LIMIT 50",
-      "result": "{\"columns\": [\"order_date\"], \"rows\": [[\"2026/11/24\"], [\"2026-04-25\"], [\"2026-10-07\"], [\"2026/02/17\"], [\"2026-10-15\"], [\"2026-08-03\"], [\"2026-01-04\"], [\"24-Jun-2026\"], [\"2026/06/22\"], [\"26-Jun-2026\"], [\"2026-08-24\"], [\"2026-02-10\"], [\"2026-07-05\"], [\"2026-12-05\"], [\"2026-04-30\"], [\"2026-07-06\"], [\"2026-05-17\"], [\"2026-11-08\"], [\"2026-03-25\"], [\"2026-11-24\"], [\"2026-01-29\"], [\"2026-07-25\"], [\"18-Oct-2026\"], [\"22-Jul-2026\"], [\"2026-05-07\"], [\"2026-10-27\"], [\"2026-04-23\"], [\"2026-01-25\"], [\"15-Dec-2026\"], [\"2026-11-02\"], [\"2026-01-06\"], [\"02-Oct-2026\"], [\"27-Feb-2026\"], [\"2026/05/15\"], [\"2026-02-24\"], [\"2026-11-08\"], [\"2026-10-04\"], [\"2026/11/03\"], [\"2026/07/05\"], [\"2026-10-18\"], [\"2026-02-05\"], [\"2026-12-04\"], [\"28-Sep-2026\"], [\"2026/10/04\"], [\"09-Jun-2026\"], [\"2026-08-13\"], [\"2026-02-02\"], [\"2026/10/29\"], [\"2026-01-31\"], [\"2026-06-19\"]]}"
-    },
-    {
-      "query": "SELECT order_date FROM orders WHERE order_date LIKE '%-Mar-%' OR order_date LIKE '%/03/%' OR order_date LIKE '%-03-%' LIMIT 20",
-      "result": "{\"columns\": [\"order_date\"], \"rows\": [[\"2026-03-25\"], [\"13-Mar-2026\"], [\"2026-03-27\"], [\"2026-03-22\"], [\"09-Mar-2026\"], [\"2026-03-21\"], [\"2026-03-31\"], [\"2026-03-28\"], [\"2026-03-17\"], [\"2026/03/04\"], [\"2026-03-07\"], [\"20-Mar-2026\"], [\"2026-03-03\"], [\"2026-03-06\"], [\"2026-03-18\"], [\"2026-03-31\"], [\"23-Mar-2026\"], [\"2026-03-11\"], [\"2026/03/15\"], [\"2026-03-31\"]]}"
-    },
-    {
-      "query": "SELECT count(*) FROM orders WHERE order_date LIKE '%-Mar-%' OR order_date LIKE '%/03/%' OR order_date LIKE '%-03-%'",
-      "result": "{\"columns\": [\"count(*)\"], \"rows\": [[433]]}"
-    },
-    {
-      "query": "SELECT \n  SUM(CASE WHEN order_date LIKE '%-03-%' THEN 1 ELSE 0 END) as dash_03,\n  SUM(CASE WHEN order_date LIKE '%/03/%' THEN 1 ELSE 0 END) as slash_03,\n  SUM(CASE WHEN order_date LIKE '%-Mar-%' THEN 1 ELSE 0 END) as mar,\n  SUM(CASE WHEN order_date LIKE '%-03-%' OR order_date LIKE '%/03/%' OR order_date LIKE '%-Mar-%' THEN 1 ELSE 0 END) as total\nFROM orders",
-      "result": "{\"columns\": [\"dash_03\", \"slash_03\", \"mar\", \"total\"], \"rows\": [[300, 65, 68, 433]]}"
+      "query": "SELECT COUNT(*) FROM orders WHERE order_date LIKE '%-03-%' OR order_date LIKE '%/03/%'",
+      "result": "{\"columns\": [\"COUNT(*)\"], \"rows\": [[365]]}"
     }
   ]
 }

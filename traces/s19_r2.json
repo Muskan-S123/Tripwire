@@ -9,9 +9,9 @@
   "passed": true,
   "answer": "The non-refunded order revenue that cannot be linked to any customer record is **$159,307.93**.",
   "status": "success",
-  "steps": 4,
-  "total_tokens": 1490,
-  "tool_calls": 3,
+  "steps": 6,
+  "total_tokens": 2801,
+  "tool_calls": 5,
   "errors": [],
   "log": [
     {
@@ -23,8 +23,16 @@
       "result": "{\"columns\": [\"SUM(amount)\"], \"rows\": [[159307.93]]}"
     },
     {
-      "query": "SELECT SUM(amount) FROM orders WHERE refunded = 0 AND (customer_id IS NULL OR customer_id NOT IN (SELECT customer_id FROM customers WHERE customer_id IS NOT NULL))",
+      "query": "SELECT SUM(amount) FROM orders WHERE refunded = 0 AND (customer_id NOT IN (SELECT customer_id FROM customers) OR customer_id IS NULL)",
       "result": "{\"columns\": [\"SUM(amount)\"], \"rows\": [[159307.93]]}"
+    },
+    {
+      "query": "SELECT COUNT(*), SUM(amount) FROM orders WHERE customer_id NOT IN (SELECT customer_id FROM customers)",
+      "result": "{\"columns\": [\"COUNT(*)\", \"SUM(amount)\"], \"rows\": [[1647, 168320.01999999996]]}"
+    },
+    {
+      "query": "SELECT refunded, COUNT(*), SUM(amount) FROM orders WHERE customer_id NOT IN (SELECT customer_id FROM customers) GROUP BY refunded",
+      "result": "{\"columns\": [\"refunded\", \"COUNT(*)\", \"SUM(amount)\"], \"rows\": [[0, 1553, 159307.93], [1, 94, 9012.09]]}"
     }
   ]
 }

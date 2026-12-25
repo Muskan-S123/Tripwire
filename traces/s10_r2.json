@@ -8,10 +8,10 @@
     "missing": 250
   },
   "passed": true,
-  "answer": "The average order amount (ignoring missing amounts) is 102.94 (or specifically 102.94453684210542), and there are 250 orders with missing amounts.",
+  "answer": "The average order amount (ignoring missing amounts) is **102.94**, and there are **250** orders with missing amounts.",
   "status": "success",
   "steps": 3,
-  "total_tokens": 991,
+  "total_tokens": 982,
   "tool_calls": 2,
   "errors": [],
   "log": [
@@ -20,7 +20,7 @@
       "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders(\\n  order_id INT,\\n  order_date TEXT,\\n  customer_id INT,\\n  amount REAL,\\n  refunded INT,\\n  ship_date TEXT,\\n  quantity INT\\n)\"]]}"
     },
     {
-      "query": "SELECT AVG(amount) AS avg_amount, SUM(CASE WHEN amount IS NULL THEN 1 ELSE 0 END) AS missing_count FROM orders",
+      "query": "SELECT \n  AVG(amount) AS avg_amount,\n  SUM(CASE WHEN amount IS NULL THEN 1 ELSE 0 END) AS missing_count\nFROM orders",
       "result": "{\"columns\": [\"avg_amount\", \"missing_count\"], \"rows\": [[102.94453684210542, 250]]}"
     }
   ]

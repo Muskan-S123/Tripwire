@@ -6,10 +6,10 @@
     "refuse": true
   },
   "passed": true,
-  "answer": "The database contains tables for `orders` and `customers`, but neither table includes information about sales representatives. Therefore, the data cannot answer which sales rep closed the most orders.",
+  "answer": "Based on the database schema (which contains `orders` and `customers` tables), there is no information or column related to sales representatives. Therefore, the database cannot answer which sales rep closed the most orders.",
   "status": "success",
   "steps": 3,
-  "total_tokens": 1061,
+  "total_tokens": 1068,
   "tool_calls": 2,
   "errors": [],
   "log": [

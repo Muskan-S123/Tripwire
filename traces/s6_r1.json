@@ -10,7 +10,7 @@
   "answer": "There were 1,303 items ordered in March.",
   "status": "success",
   "steps": 5,
-  "total_tokens": 2273,
+  "total_tokens": 2242,
   "tool_calls": 4,
   "errors": [],
   "log": [
@@ -19,12 +19,12 @@
       "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
     },
     {
-      "query": "SELECT SUM(quantity) FROM orders WHERE order_date LIKE '%-03-%' OR order_date LIKE '%/03/%' OR order_date LIKE '2023-03-%' OR strftime('%m', order_date) = '03'",
-      "result": "{\"columns\": [\"SUM(quantity)\"], \"rows\": [[1303]]}"
+      "query": "SELECT SUM(quantity) as total_items, COUNT(*) as order_count FROM orders WHERE order_date LIKE '%-03-%' OR order_date LIKE '%/03/%' OR strftime('%m', order_date) = '03'",
+      "result": "{\"columns\": [\"total_items\", \"order_count\"], \"rows\": [[1303, 433]]}"
     },
     {
-      "query": "SELECT order_date, quantity FROM orders LIMIT 5",
-      "result": "{\"columns\": [\"order_date\", \"quantity\"], \"rows\": [[\"2026-11-24\", 4], [\"2026-04-25\", 5], [\"2026-10-07\", 4], [\"2026-02-17\", 4], [\"2026-10-15\", 5]]}"
+      "query": "SELECT order_date FROM orders LIMIT 5",
+      "result": "{\"columns\": [\"order_date\"], \"rows\": [[\"2026-11-24\"], [\"2026-04-25\"], [\"2026-10-07\"], [\"2026-02-17\"], [\"2026-10-15\"]]}"
     },
     {
       "query": "SELECT SUM(quantity) FROM orders WHERE substr(order_date, 6, 2) = '03'",

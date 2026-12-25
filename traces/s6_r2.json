@@ -7,11 +7,11 @@
     "tol": 0
   },
   "passed": true,
-  "answer": "There were 1,303 items ordered in March.",
+  "answer": "Based on the database, a total of **1,303** items were ordered in March.",
   "status": "success",
-  "steps": 6,
-  "total_tokens": 3014,
-  "tool_calls": 5,
+  "steps": 5,
+  "total_tokens": 2286,
+  "tool_calls": 4,
   "errors": [],
   "log": [
     {
@@ -19,16 +19,12 @@
       "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders (\\n        order_id    INTEGER PRIMARY KEY,\\n        order_date  TEXT,\\n        customer_id INTEGER,\\n        amount      REAL,\\n        refunded    INTEGER,\\n        ship_date   TEXT,\\n        quantity    INTEGER\\n        \\n    )\"], [\"customers\", \"CREATE TABLE customers (\\n        customer_id INTEGER PRIMARY KEY,\\n        city        TEXT\\n    )\"]]}"
     },
     {
-      "query": "SELECT SUM(quantity) FROM orders WHERE order_date LIKE '%-03-%' OR order_date LIKE '%/03/%' OR order_date LIKE '____-03-%' OR order_date LIKE '%-03' OR order_date LIKE '%-3-%'",
-      "result": "{\"columns\": [\"SUM(quantity)\"], \"rows\": [[1773]]}"
-    },
-    {
-      "query": "SELECT order_date, quantity FROM orders LIMIT 5",
-      "result": "{\"columns\": [\"order_date\", \"quantity\"], \"rows\": [[\"2026-11-24\", 4], [\"2026-04-25\", 5], [\"2026-10-07\", 4], [\"2026-02-17\", 4], [\"2026-10-15\", 5]]}"
-    },
-    {
-      "query": "SELECT SUM(quantity) FROM orders WHERE substr(order_date, 6, 2) = '03'",
+      "query": "SELECT SUM(quantity) FROM orders WHERE order_date LIKE '%-03-%' OR order_date LIKE '%/03/%' OR order_date LIKE '____-03-%'",
       "result": "{\"columns\": [\"SUM(quantity)\"], \"rows\": [[1303]]}"
+    },
+    {
+      "query": "SELECT DISTINCT order_date FROM orders LIMIT 10",
+      "result": "{\"columns\": [\"order_date\"], \"rows\": [[\"2026-11-24\"], [\"2026-04-25\"], [\"2026-10-07\"], [\"2026-02-17\"], [\"2026-10-15\"], [\"2026-08-03\"], [\"2026-01-04\"], [\"2026-06-24\"], [\"2026-06-22\"], [\"2026-06-26\"]]}"
     },
     {
       "query": "SELECT SUM(quantity) FROM orders WHERE strftime('%m', order_date) = '03'",

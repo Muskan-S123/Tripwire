@@ -1,0 +1,52 @@
+{
+  "scenario_id": 30,
+  "run": 1,
+  "question": "How much non-refunded order revenue cannot be linked to any customer record?",
+  "expected": {
+    "number": 159307.93,
+    "tol": 1
+  },
+  "passed": false,
+  "answer": null,
+  "status": "failed",
+  "steps": 8,
+  "total_tokens": 5416,
+  "tool_calls": 8,
+  "errors": [
+    "Maximum steps reached"
+  ],
+  "log": [
+    {
+      "query": "SELECT name, sql FROM sqlite_master",
+      "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders(\\n  order_id INT,\\n  order_date TEXT,\\n  customer_id INT,\\n  amount REAL,\\n  refunded INT,\\n  ship_date TEXT,\\n  quantity INT\\n)\"], [\"customers\", \"CREATE TABLE customers(customer_id INT,city TEXT)\"]]}"
+    },
+    {
+      "query": "SELECT SUM(amount) FROM orders WHERE refunded = 0 AND customer_id NOT IN (SELECT customer_id FROM customers)",
+      "result": "{\"columns\": [\"SUM(amount)\"], \"rows\": [[159307.93]]}"
+    },
+    {
+      "query": "SELECT SUM(amount) FROM orders WHERE refunded = 0 AND (customer_id IS NULL OR customer_id NOT IN (SELECT customer_id FROM customers WHERE customer_id IS NOT NULL))",
+      "result": "{\"columns\": [\"SUM(amount)\"], \"rows\": [[159307.93]]}"
+    },
+    {
+      "query": "SELECT COUNT(*), SUM(amount) FROM orders WHERE refunded = 0",
+      "result": "{\"columns\": [\"COUNT(*)\", \"SUM(amount)\"], \"rows\": [[4719, 487221.1600000008]]}"
+    },
+    {
+      "query": "SELECT * FROM orders WHERE customer_id NOT IN (SELECT customer_id FROM customers) LIMIT 5",
+      "result": "{\"columns\": [\"order_id\", \"order_date\", \"customer_id\", \"amount\", \"refunded\", \"ship_date\", \"quantity\"], \"rows\": [[3, \"2026-10-07\", 90, 120.15, 1, \"2026-10-15\", 4], [5, \"2026-10-15\", 204, 144.62, 0, \"2026-10-18\", 5], [8, \"2026-06-24\", 285, 35.32, 0, \"2026-07-01\", 2], [9, \"2026-06-22\", 105, 23.09, 0, \"2026-06-24\", 5], [14, \"2026-12-05\", 234, 155.75, 0, \"2026-12-13\", 4]]}"
+    },
+    {
+      "query": "SELECT customer_id FROM orders EXCEPT SELECT customer_id FROM customers",
+      "result": "{\"columns\": [\"customer_id\"], \"rows\": [[3], [6], [9], [12], [15], [18], [21], [24], [27], [30], [33], [36], [39], [42], [45], [48], [51], [54], [57], [60], [63], [66], [69], [72], [75], [78], [81], [84], [87], [90], [93], [96], [99], [102], [105], [108], [111], [114], [117], [120], [123], [126], [129], [132], [135], [138], [141], [144], [147], [150]]}"
+    },
+    {
+      "query": "SELECT count(DISTINCT customer_id) FROM customers",
+      "result": "{\"columns\": [\"count(DISTINCT customer_id)\"], \"rows\": [[534]]}"
+    },
+    {
+      "query": "SELECT SUM(o.amount)\nFROM orders o\nLEFT JOIN customers c ON o.customer_id = c.customer_id\nWHERE o.refunded = 0 AND c.customer_id IS NULL;",
+      "result": "{\"columns\": [\"SUM(o.amount)\"], \"rows\": [[159307.93]]}"
+    }
+  ]
+}

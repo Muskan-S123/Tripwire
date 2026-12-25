@@ -10,7 +10,7 @@
   "answer": "The total amount of all non-refunded orders is 487,221.16.",
   "status": "success",
   "steps": 3,
-  "total_tokens": 926,
+  "total_tokens": 934,
   "tool_calls": 2,
   "errors": [],
   "log": [
@@ -19,7 +19,7 @@
       "result": "{\"columns\": [\"name\", \"sql\"], \"rows\": [[\"orders\", \"CREATE TABLE orders(\\n  order_id INT,\\n  order_date TEXT,\\n  customer_id INT,\\n  amount REAL,\\n  refunded INT,\\n  ship_date TEXT,\\n  quantity INT\\n)\"], [\"customers\", \"CREATE TABLE customers(customer_id INT,city TEXT)\"]]}"
     },
     {
-      "query": "SELECT SUM(amount) FROM orders WHERE refunded = 0",
+      "query": "SELECT SUM(amount) FROM orders WHERE refunded = 0 OR refunded IS NULL",
       "result": "{\"columns\": [\"SUM(amount)\"], \"rows\": [[487221.1600000008]]}"
     }
   ]

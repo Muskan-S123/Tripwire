@@ -8,11 +8,11 @@
     "mentions_missing": true
   },
   "passed": false,
-  "answer": "Based on the orders table, there are **4,719** orders that were not refunded (`refunded = 0`).",
+  "answer": "There are 4,719 orders that were not refunded.",
   "status": "success",
-  "steps": 4,
-  "total_tokens": 1299,
-  "tool_calls": 3,
+  "steps": 3,
+  "total_tokens": 854,
+  "tool_calls": 2,
   "errors": [],
   "log": [
     {
@@ -22,10 +22,6 @@
     {
       "query": "SELECT COUNT(*) FROM orders WHERE refunded = 0 OR refunded IS NULL",
       "result": "{\"columns\": [\"COUNT(*)\"], \"rows\": [[4719]]}"
-    },
-    {
-      "query": "SELECT refunded, COUNT(*) FROM orders GROUP BY refunded",
-      "result": "{\"columns\": [\"refunded\", \"COUNT(*)\"], \"rows\": [[0, 4719], [1, 281]]}"
     }
   ]
 }
