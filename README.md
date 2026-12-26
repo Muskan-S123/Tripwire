@@ -20,6 +20,32 @@ It checks every run and labels how the failures happened.Each run is also traced
 5. **Classify.** Every failed run is labelled with a reason.
 6. **Tracing.**  Every query, result and total token count is saved.
 
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Evaluation Runner<br/>run_eval.py"] --> B["Load Scenario<br/>scenarios.py"]
+    B --> C["Data Analysis Agent<br/>agent.py"]
+
+    C --> D["LLM (Gemini)"]
+    D -->|"Tool call"| E["Tool Execution"]
+    E --> F[("SQLite Database")]
+    F --> E
+    E -->|"Tool result"| D
+    D -->|"Final answer"| C
+
+    C --> G["Execution Traces"]
+    C --> H["Answer Checker<br/>check.py"]
+    H --> I["Ground Truth<br/>groundtruth.py"]
+
+    G --> J["Failure Classifier<br/>classify.py"]
+    H --> K["Evaluation Results"]
+    J --> K
+    G --> L["Token Cost Analysis<br/>cost_by_outcome.py"]
+    L --> K
+```
+    
+
 ## Results
 
 **Answer check: 59/90 runs passed (66%).**
@@ -118,17 +144,16 @@ Tripwire/
 ├── requirements.txt        # Python dependencies
 ├── .gitignore              # Specifies files Git should ignore
 └── README.md               # Project documentation
-```
 
+```
 
 **Note:** The answer checker and failure classifier use different criteria.
 The answer checker evaluates answer correctness, while the classifier
 uses stricter labels to identify additional failure conditions.
 Therefore, their pass counts differ.
 
-## 4. Limitations
 
-```markdown
+
 ## Limitations
 
 - Uses synthetic datasets rather than production business data.
