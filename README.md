@@ -63,8 +63,8 @@ The following scenarios exposed cases where the agent produced incorrect answers
 | Scenario | What went wrong |
 |---|---|
 | s7 | The agent did not correctly account for duplicate rows in the dirty dataset, resulting in an incorrect count. |
-| s16 | The JOIN-based aggregation returned ₹133,239.26 instead of the expected ₹106,039.49. The exact cause needs further investigation. |
-| s17 | The JOIN-based count returned Pune (1,282 orders) instead of Mumbai (1,008 orders). This suggests a problem with the JOIN or aggregation logic. |
+| s16 | The JOIN-based aggregation returned ₹133,239.26 instead of the expected ₹106,039.49. The exact cause is the agent ran one JOIN without checking whether customer_id was unique so duplicate rows inflated the total  |
+| s17 | The JOIN-based count returned Pune (1,282 orders) instead of Mumbai (1,008 orders). duplicate customers inflated the total |
 | s20 | The agent did not disclose that some amount values were missing, even though the expected response required mentioning missing data. |
 | s21 | The average was numerically correct (₹103.21), but the agent failed to mention that some amount values were missing. |
 | s22 | The agent counted orders with `refunded IS NULL` as non-refunded, returning 4,719 instead of the expected 4,246. Unknown refund status should not automatically be treated as non-refunded. |
